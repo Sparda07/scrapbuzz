@@ -146,6 +146,8 @@ Last updated: 2026-12-18
 
 - **2026-12-19:** **The testimonial is now a client strip** (from the owner's reference video: a line of text with company names drifting past, faded at the edges; our own words, colours and type). "Businesses already running on what we built", then the names in a slow loop that pauses on hover. **For now there is one name: PitStop 1216**, which opens https://pitstop1216.com/ in a new tab. It repeats to fill the strip; when there are more clients, add them to `CLIENTS` in `Sections.tsx`. **Removed:** the PitStop screenshot (in both the story and the Work section), the whole Work section, and the "Start a project" section that sat before the footer. **The contact form moved to its own page, `/contact`**; the Contact nav link and the "Start a project" buttons go there.
 
+- **2026-12-19:** **Pushed to GitHub:** https://github.com/Sparda07/scrapbuzz (branch `main`). Not pushed: `node_modules`, `.next`, `.env*`, and the tool folders (`.hallmark`, `.claude`). The only Markdown file in the repo is PROJECT.md. Next step: deploy on Vercel (import the repo; the framework is detected as Next.js, the build command is `next build`, and no env vars are needed yet).
+
 ## 6. Website: current state (landing page v2)
 
 **How to run:** in `e:\scrap-buzz\website`, run `npm run dev` (development) or `npm run build` then `npm start`. Opens at http://localhost:3000.
