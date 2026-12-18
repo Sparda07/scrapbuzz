@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*
+.hallmark/screens
+.taste-skill
+.hallmark
+.claude
+CLAUDE.md
+*.bak*
+*.tsbuildinfo

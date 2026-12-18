@@ -1,0 +1,200 @@
+# Scrap-Buzz: company website project notes
+
+This file is the project's running memory. Every decision and every piece of work gets recorded here.
+Last updated: 2026-12-18
+
+---
+
+## 1. What has been decided
+
+### Company
+- **Name:** Scrap-Buzz (final)
+- **Logo:** final. An S built from six blocks with an ember-red lightning bolt in the middle
+- **Domain:** already bought (brand kit sample: `scrap-buzz.com`; **confirm the exact domain**)
+- **Core idea (in the owner's words):** when someone starts a business, they get every solution from one place: from the website to everything else, including brand strategy.
+
+### Services (from the brand kit / Instagram post)
+1. Custom software: built around how you work
+2. CRM, ERP and inventory: customers, stock and accounts in one place
+3. Websites: from a landing page to a full store
+4. AI chat bots: answer customers on your site, day and night
+5. Facebook marketing: page, content and ads
+6. Instagram marketing: feed, stories and reels
+- **New (2026-12-18):** brand strategy and "everything a new business needs". The full list is still to be settled.
+
+### Final service list (in the owner's words, 2026-12-18)
+1. CRM system building
+2. Website building
+3. Company apps
+4. Social marketing
+5. AI chat bots on websites
+6. **Our own products** (still to be named; they will come later)
+
+### Current status
+- 1 client already has a finished website; work for 2 more clients is under way (useful for a portfolio or case studies)
+- The company's main work starts on 1 January 2027
+- **Deadline:** none fixed (it's our own company), but sooner is better. Quality comes first.
+
+### Language and market (2026-12-18)
+- **English only**
+- Target: both Bangladeshi and international clients
+
+### Website goals
+- References: **stripe.com** and **elevenlabs.io**
+- In an authentic way: take nothing from them and don't copy them exactly, but match their quality of work
+- Should not look AI-made; customers should feel strongly drawn in
+- **Minimal**, but with small animations
+- Must be a proper, professional website
+
+---
+
+## 2. Brand system (source: brand kit)
+
+- Brand files: `E:\scrap-buzz\brand\` (logo, emblem, icons, social, `source/sb-core.js`)
+- `sb-core.js` holds the code that builds the logo, emblem and icons, and the website can reuse it.
+
+### Colours: Glacier and Ember
+| Name | Hex | Use |
+|---|---|---|
+| Glacier | `#EEF4F7` | Light background |
+| Glacier 200 | `#DFE9EE` | Light surfaces and cards |
+| White | `#FFFFFF` | Raised cards |
+| Ink | `#0B1620` | Text and headings on light |
+| Steel | `#56677A` | Muted text on light |
+| Ember | `#FF3B2F` | Primary button, the bolt |
+| Ember 600 | `#D92B21` | Red text and links on light |
+| Night | `#08121B` | Dark background |
+| Night 800 | `#122130` | Dark surfaces |
+| Frost | `#EAF1F5` | Text on dark |
+| Mist | `#8BA0B3` | Muted text on dark |
+| Ember 400 | `#FF5247` | Ember on dark |
+
+- Ratio: background 60% / Ink 30% / Ember 10%
+- **Ember is used only** on the primary button, active states and the logo's bolt
+
+### Type
+- Headings: **Outfit** 600 (letter-spacing -0.02em)
+- Body text: **Inter** 400/500/600
+- Both from Google Fonts
+
+### Motion (from the brand kit)
+- Pulse: the emblem's loop for the hero (5.2 s)
+- Assemble: the blocks fly in on page load and the bolt strikes
+- Charging loader: loading state
+- Breathe: hover on the navbar logo
+- Only opacity, position, scale and dash animate. Everything stays still when the visitor has reduced motion turned on.
+
+---
+
+## 3. Open questions
+- [x] Service list: settled (see above)
+- [x] Customers: both local and international, English only
+- [ ] Will prices be shown? (if so, in which currency)
+- [ ] The names and details of our own products
+- [ ] Can the client names and work be shown on the site?
+- [ ] Website language: Bangla, English, or both
+- [ ] How visitors get in touch (WhatsApp / form / phone / Messenger)
+- [ ] Pages: one page or several
+- [x] Technology: **Next.js** (the owner's choice, 2026-12-18)
+- [x] There will be a blog page and an admin panel, so a database is needed
+- [ ] How the admin panel is built (Payload CMS / Sanity / custom-built)
+- [ ] Hosting
+- [ ] The exact domain name
+- [ ] Is there any past work or a portfolio to show?
+
+---
+
+## 4. Work log
+- **2026-12-18:** Reviewed the brand folder and brand kit. Created this notes file. Started planning the website (brainstorming).
+- **2026-12-18:** Settled the service list, the references (Stripe, ElevenLabs) and the deadline (before 1 Jan 2027).
+- **2026-12-18:** Language: English only; target market: local and international. Deadline moved up to tomorrow (2026-12-19).
+- **2026-12-18:** Installed the `taste-skill` plugin (marketplace Leonxlnx/taste-skill, v2.6.0). It has two skills: `design-taste-frontend` (design, build and browser check) and `taste-copywriting` (website copy).
+
+- **2026-12-18:** Clarified the deadline: no fixed date, as soon as possible. Installed two more skills: the `emil` plugin (Emil Kowalski: animation, motion, polish and design-review skills) and `hallmark` (nutlope/hallmark, design rules for pages that "look made, not generated"; installed globally at `~/.agents/skills/hallmark`). The user asked whether Astro can be dynamic.
+- **2026-12-18:** Decision: Next.js instead of Astro. Needs a blog plus an admin panel, so a database is needed.
+- **2026-12-18:** Decision: **start with the landing page**; the admin panel and blog come later (the Payload/Sanity choice is still open). Added the getdesign MCP server (`https://getdesign.md/api/mcp`, user scope). It still needs sign-in: in a new session, run `/mcp` → getdesign → sign in.
+
+- **2026-12-18:** Built **landing page v1** (Next.js 16.5, App Router, TypeScript, plain CSS). Design references: Framer (via a getdesign.md analysis) and Stripe/ElevenLabs. Only ideas were taken (huge tight headline, dark ground, pill buttons, working product samples); the colours, fonts and logo are all ours. Followed the hallmark rules and ran its checker (sloplint) with screenshots at 1280, 1440, 1920 and 375.
+- **2026-12-18:** **Hero redone as a circuit** (the owner's idea, from the reference video ref.mp4, a Gcore site hero). The S sits like a chip in the middle of a faint circuit board. The pulse runs through the S; as it reaches each block, a red light leaves that block along its trace and the trace is drawn in behind it; the light lights up that service's icon (the node) at the end. Extra loose traces (the "scrap") go out with each block, and the bolt fires lines up and down. Once all six have fired, the whole circuit shows; it then fades and the loop repeats (7 s). Meaning: everything comes out of the S, and something big comes out of it. Headline and text centred above, the circuit full width below. On phones the circuit bleeds past the edges and the services show as a list underneath.
+- **2026-12-18:** **The hero terms are now business terms**, and the icons were redrawn to match (on the brand kit grid: 8×8, 1.1 stroke, round ends; set in `lib/brand.ts` via `Object.assign(SB.ICONS, …)`). Business Automation (two connected steps), Customer Management (two people), Digital Presence (a globe), AI Customer Support (a headset), Performance Marketing (a rising chart), Brand & Content (a pen nib). The same icons sit inside the S. **New animation order (10 s loop):** the S pulse, then the light runs out along every line; once all the lines are done, the terms rise in one by one (0.45 s apart, in the order the pulse reached their blocks); the whole board holds, then fades and the loop repeats. Before its term arrives, each line ends at a faint dashed socket.
+- **2026-12-18:** **The nav now has exactly 4 options: Services, Products, Blog and Contact** (Contact is the red pill). **New hero: AeroShards** (the owner's WebGPU glass-shard component, copied word for word to `components/aero/`). The shards use the brand colours: glass in night-800 `#122130` and light in ember `#FF3B2F`, on the night background. Settings: full width, glass, plus markers, 1300 shards, depth of field 0.75, vignette 0.3; the mouse pushes shards aside, a click sends a pulse, holding gathers them. The headline, line and two buttons sit centred over it, with a soft dark scrim behind the text. **The circuit animation moved to the section straight after the hero** (`#services`, "Everything a new business needs, in one place"). Added a **placeholder `/blog` page**. The nav and footer are shared components now (`components/SiteChrome.tsx`).
+  - Technical note: the component was written for an older vgpu, but vgpu 0.6.0 accepts only *prepared* shaders. Our one change to the owner's code: each WGSL string is wrapped once in `prepareShader()` from `@vgpu/wgsl/prepare` (added as a direct dependency). Without WebGPU (older browsers, some phones) the shards remove themselves and the plain night background stays.
+- **2026-12-18:** **New navbar: a floating glass pill** (the owner's reference image: a round logo at the left with the links beside it, but on glass). It is centred at the top, in dark glass (blur 18px, a thin light edge), with the S mark in a round frost disc, then Services, Products, Blog and Contact. **Border animation** (from the owner's reference video, a "border glow" button): a light runs round the pill's edge without stopping, with a white head and an ember tail and a soft bloom just outside; one lap takes 4.2 s. It is built with transform only: a conic beam rotates inside a 1px ring mask (`.nav-glow` in globals.css). With reduced motion it stops. **The hero text now sits at the bottom left**, the hero fills the whole first screen, and the dark scrim sits in the bottom-left corner (on phones it fades up from the bottom). The pill fits on phones too, so all 4 links show there.
+- **2026-12-18:** **The services section is now a hub** (from the owner's reference video, an "integrations" hub), replacing the angular circuit. In the middle is the S as a glowing chip, with two ember rings breathing round it and ports on its left and right. Soft S-curved lines run out to **6 business terms** (inner ring), and from each term on to **the thing we build for it** (outer ring): Digital Presence → Websites, Customer Management → CRM, Business Automation → Company apps, AI Customer Support → AI chat bots, Performance Marketing → Ads, Brand & Content → Social posts. **Animation (7 s loop):** light (an ember beam with a frost core) leaves the S, runs to a term and lights it, then runs on to its deliverable and lights that; the six branches fire in turn, alternating left and right. A pause button is kept. On phones the S and the 6 terms fill the width and everything shows as a list underneath. Files: `components/ServiceHub.tsx`, `toolIcon()` + `HUB` in `lib/brand.ts`, `.hub-*` in globals.css. (`HeroEmblem.tsx` and `heroStage()` are no longer used; they are kept in case we want the circuit back.)
+- **2026-12-19:** New sections after the hero (at first I removed the hero by mistake; **the owner wants the hero kept**, and it is back exactly as before). The new sections are modelled on the owner's reference video (a "Cloudlight" product page), with only the ideas taken: hairline rails at the container edges for the whole page and dashed lines between sections, so everything lines up on one grid.
+  1. **Service cards (`#services`):** three cards on brand washes (steel blue, ember brown, slate). Each has a client "ask" chip and a small live UI.
+     - Website: a page drawing itself, then the AI assistant answering.
+     - CRM/ERP: orders with their status and a low-stock warning.
+     - Social: posts dropping into the week, then "scheduled" and "ad live".
+     - The cards rise one after another (48px, 120ms apart) and the UI inside comes alive once.
+  2. **Module board:** 24 modules (Website, Store, Bookings, Payments, CRM parts, ERP parts, HR, AI bot, WhatsApp, Facebook, Instagram, Ads…) on a 3D tilted board that **lays flat as you scroll** (rotateX from --p).
+  3. **Statement:** a big sentence whose **words light up one by one** as you scroll.
+  4. **Website build (`#websites`):** 4 pillars, each with a small moving picture: Security (a shield with rings), UI design (a layout assembling), AI integration (chat bubbles), Speed (a filling bar). Underneath, a row of promises: SSL, daily backups, mobile first, search ready, you own the code. **The owner must confirm these promises.**
+  5. **Social plan (`#social`):** one month drawn as a plan (Plan, Design, Publish, Ads, Report across weeks 1 to 4); **the bars grow as you scroll**. No numbers, so no invented metrics.
+  6. **Client story (`#clients`):** PitStop 1216 (motorcycle service point, Mirpur, Dhaka). It has their **real homepage screenshot** (`public/work/pitstop1216.jpg`, captured from the site), and both the picture and the name link to https://pitstop1216.com/ in a new tab. It lists what we built: booking, shop, used bikes. **There is no quote yet**: a slot says "A quote from PitStop 1216 goes here". Their real words are needed; we did not invent any.
+  7. Then the hub (`#hub`), the Switcher samples, One team, Work (item 1 is now PitStop 1216 with its screenshot and link), Products, Contact.
+  - Files: `components/home/Sections.tsx` (all six sections), `components/home/Ic.tsx` (line icons), `components/ScrollFx.tsx` (sets --p on [data-scroll], transform and opacity only, reduced motion means finished state). The AeroShards hero files are kept but no longer used.
+
+- **2026-12-19:** **The new sections were redesigned in our own style** (owner feedback: "I only asked for the animation and scroll animation, you copied it exactly; make it more authentic"). Removed: the rails at the container edges, every dashed line between sections, the dashed outlines on slots, and the reference's layouts (centred heads, 3 equal tinted cards, coloured tile board, Gantt). **Kept from the reference: only the motion ideas** (cards rising on reveal, things tilting flat as you scroll, words lighting up, a line filling). New look, all ours:
+  1. **Services:** each head has the claim on the left and the reason on the right. A **bento** below it: Websites (wide, the site mock rising out of the card's bottom edge), CRM/ERP (orders and a stock warning), and Social full width, with **a month calendar filling up** with posts, ads and the monthly report. The brand icons sit in ember keys.
+  2. **Modules as a keyboard:** 24 keycaps on staggered rows like a real keyboard. It is tilted back and sits up as you scroll. **The lit keys get "typed" one after another** (Website, Orders, Inventory, Payroll, AI chat bot, Instagram, Analytics), with a press and an ember glow.
+  3. **Statement:** left aligned, with an ember bolt mark. The words light up as you scroll, and "one system" is in ember.
+  4. **Website build:** the heading and promises stay pinned on the left (sticky) while 4 tiles pass on the right, in two columns with the right one stepped down.
+  5. **Social:** 5 steps (Plan, Create, Publish, Boost, Report) on one line that **fills as you scroll and lights each step as it reaches it**. It is vertical on phones.
+  6. **PitStop 1216:** a large screenshot that is tilted and lays flat as you scroll. Below it, an info bar: the linked name, the place, what we built as chips, and the quote slot.
+  - Files: `components/home/Sections.tsx` (rewritten) and the "Home sections (v4)" block in globals.css. Checker: 0 FAIL.
+
+- **2026-12-19:** **The testimonial is now a client strip** (from the owner's reference video: a line of text with company names drifting past, faded at the edges; our own words, colours and type). "Businesses already running on what we built", then the names in a slow loop that pauses on hover. **For now there is one name: PitStop 1216**, which opens https://pitstop1216.com/ in a new tab. It repeats to fill the strip; when there are more clients, add them to `CLIENTS` in `Sections.tsx`. **Removed:** the PitStop screenshot (in both the story and the Work section), the whole Work section, and the "Start a project" section that sat before the footer. **The contact form moved to its own page, `/contact`**; the Contact nav link and the "Start a project" buttons go there.
+
+## 6. Website: current state (landing page v2)
+
+**How to run:** in `e:\scrap-buzz\website`, run `npm run dev` (development) or `npm run build` then `npm start`. Opens at http://localhost:3000.
+
+**Files**
+- `app/page.tsx`: all the landing page sections
+- `app/globals.css`: tokens (brand colours in OKLCH) and all styles; line 1 is the Hallmark stamp
+- `app/layout.tsx`: fonts (Outfit 600, Inter 400/600), title and meta
+- `lib/sb-core.js`: copy of the brand kit builder; `lib/brand.ts`: its server wrapper (emblem, lockup, icons)
+- `components/HeroShards.tsx`: the hero background (loads AeroShards in the browser only, brand colours, hides itself without WebGPU)
+- `components/aero/AeroShards.jsx` + `.css`: the owner's glass-shard component (vgpu, WebGPU); only change: `prepared()` around each shader
+- `components/SiteChrome.tsx`: shared nav (Services/Products/Blog/Contact) and footer
+- `app/blog/page.tsx`: placeholder blog page (until the CMS)
+- `components/HeroEmblem.tsx`: the services circuit stage (blocks assemble, the circuit loop, the phone list, pause button)
+- `lib/brand.ts` → `heroStage()`: builds the circuit SVG and its CSS keyframes from the brand pulse timings (loop `SB.MOTION.C = 10`). Positions: `STAGE` (1200×460), `SH` (S height), `NX/NY` (nodes), `SPEED`, `FADE_START/FADE_END`
+- `components/Switcher.tsx`: the 5 service tabs with working samples
+- `components/StartForm.tsx`: contact form (**not connected yet**: `data-endpoint` is empty and the form says nothing was sent)
+- `components/Reveal.tsx`: the page's one scroll reveal
+- `public/`: favicon, apple-touch-icon, icon-512, og-image (from the brand folder)
+
+**Sections**
+1. Nav: a floating glass pill (round S mark plus Services / Products / Blog / Contact), with a light running round its border
+1b. Hero: "Start a business. We build the rest." at the bottom left, over the AeroShards glass shards (full first screen); **the hero always stays**
+2. Services (`#services`): a bento of Websites, CRM & ERP and Social (a month calendar), each with a live mini UI
+3. Modules: a keyboard of 24 keys, tilted, sitting up on scroll, with lit keys typed in turn
+4. Statement, lit word by word, with "one system" in ember
+5. Website build (`#websites`): sticky copy and promises on the left; Security, UI design, AI and Speed tiles on the right
+6. Social (`#social`): 5 steps on a line that fills on scroll
+7. Clients (`#clients`): a drifting strip of client names (now PitStop 1216, linked); no screenshot
+   Design rule: no rails and no dashed lines; space and surfaces separate the sections. Take only motion from references, never layouts.
+8. Hub (`#hub`): the S chip, 6 terms, 6 deliverables, light running out
+9. What we build: 5 sample tabs
+10. One team (light band)
+12. Products
+13. (Contact form moved to `/contact`)
+14. Footer
+
+**Still to fill in (slots on the page)**
+- [ ] Email address and WhatsApp number
+- [x] Live client site: PitStop 1216, https://pitstop1216.com/ (screenshot captured)
+- [ ] **A quote from PitStop 1216** (their own words, plus the person's name and role)
+- [ ] Confirm the website promises: SSL, daily backups, firewall, "you own the code"
+- [ ] Whether the 2 in-progress projects can be shown
+- [ ] Confirm the domain (`scrap-buzz.com` is set in `layout.tsx`)
+- [ ] Where the form sends (email service / admin panel / CRM)
+- [ ] Product names, once ready
+
+**Known checker notes (sloplint, after v2):** FAIL 58 (demo text, as before) and FAIL 73 (the hidden list under the circuit, waived); REFLEX 39b, 59, 77, 81, and 44c (a false alarm: the checker's browser cannot see the WebGPU canvas that fills the hero). Earlier: 1 FAIL (about 109 words on the services screen, most of it sample text inside the demos), 5 REFLEX (36px buttons inside the samples, the emblem counted as an "illustration", empty client screenshots, two short sections: One team and Products). Everything else passes.
+
+## 7. Tools
+- Design skills: taste-skill (design-taste-frontend, taste-copywriting), emil (animate, improve-animations, review-animations, emil-design-eng and others), hallmark
+- Node v22.21.0 and npm 11.21.0 are installed
