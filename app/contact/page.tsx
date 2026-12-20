@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import SkipLink from "@/components/SkipLink";
 import StartForm from "@/components/StartForm";
 import Reveal from "@/components/Reveal";
 import { emblemCss } from "@/lib/brand";
@@ -13,9 +14,7 @@ export default function Contact() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: emblemCss() }} />
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
+      <SkipLink />
       <SiteHeader />
       <main id="main">
         <section className="band start contact-page" id="start" aria-labelledby="start-title">

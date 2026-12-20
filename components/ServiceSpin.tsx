@@ -1,51 +1,45 @@
 "use client";
 
+import SpinScreen from "./SpinScreens";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 
 export type SpinService = { id: string; label: string; line: string; word: string; icon: string };
 
-const HOLD = 4200; // how long each card stays before it turns
+const HOLD = 6800; // how long each card stays before it turns
 
-// Small screens that float round each card, for an example business. Each sits at its own depth,
-// so when the card turns they move at different speeds.
+// Two small notes float outside each card, at their own depth, so they move apart from it as it turns.
 const CHIPS: Record<string, { pos: string; z: number; badge?: string; body: ReactNode }[]> = {
   web: [
-    {
-      pos: "tl",
-      z: 70,
-      badge: "lock",
-      body: (
-        <>
-          <b>Example Bakery</b>
-          <span>Fresh bread, baked every morning.</span>
-          <i className="sp-pill">Order now</i>
-        </>
-      ),
-    },
-    { pos: "mr", z: 110, body: <><span className="sp-swatch" /><b>Sourdough</b><span>Ready after 4 pm</span></> },
-    { pos: "bl", z: 90, badge: "phone", body: <><b>Works on every phone</b></> },
+    { pos: "tl", z: 90, badge: "lock", body: <><b>Secure checkout</b><span>SSL from day one</span></> },
+    { pos: "br", z: 120, badge: "phone", body: <><b>Works on every phone</b><span>Drawn mobile first</span></> },
   ],
   crm: [
-    { pos: "tl", z: 90, badge: "user", body: <><b>Sample Clinic</b><span>New lead, wants a booking system</span></> },
-    { pos: "mr", z: 120, body: <><b>Invoice 1042</b><i className="sp-tag ok">Paid</i></> },
-    { pos: "bl", z: 70, badge: "bell", body: <><b>Call back tomorrow</b><span>10 am, Demo Store</span></> },
+    { pos: "tl", z: 90, badge: "user", body: <><b>New booking</b><span>Scooter service, Saturday</span></> },
+    { pos: "br", z: 120, badge: "bell", body: <><b>Call back tomorrow</b><span>Bike ready for pickup</span></> },
   ],
   apps: [
-    { pos: "tl", z: 80, badge: "check", body: <><b>Order 1043 done</b><span>Bread box for an office</span></> },
-    { pos: "mr", z: 120, body: <><b>Flour running low</b><i className="sp-tag warn">Reorder</i></> },
-    { pos: "bl", z: 90, badge: "clock", body: <><b>Morning shift</b><span>Starts at 7 am</span></> },
+    { pos: "tl", z: 90, badge: "clock", body: <><b>Morning shift</b><span>Starts at 7 am</span></> },
+    { pos: "br", z: 120, badge: "check", body: <><b>Built for your team</b><span>Phone, tablet or till</span></> },
   ],
   ai: [
-    { pos: "tl", z: 110, body: <><span>Are you open on Friday?</span></> },
-    { pos: "mr", z: 80, badge: "spark", body: <><b>Yes, from 3 pm to 10 pm.</b><span>Answered at 11:48 pm</span></> },
-    { pos: "bl", z: 100, badge: "send", body: <><b>Cake order passed to the team</b></> },
+    { pos: "tl", z: 90, badge: "spark", body: <><b>Answered at 11:48 pm</b><span>While the shop was closed</span></> },
+    { pos: "br", z: 120, badge: "send", body: <><b>Knows your menu</b><span>Prices, hours, delivery</span></> },
   ],
   social: [
-    { pos: "tl", z: 80, badge: "calendar", body: <><b>Reel scheduled</b><span>Friday, 7 pm</span></> },
-    { pos: "mr", z: 120, body: <><span className="sp-post" /><b>New seed loaf</b><span>Instagram</span></> },
-    { pos: "bl", z: 90, badge: "megaphone", body: <><b>Weekend ad is live</b><span>Facebook and Instagram</span></> },
+    { pos: "tl", z: 90, badge: "calendar", body: <><b>Planned for the month</b><span>Posts, reels and stories</span></> },
+    { pos: "br", z: 120, badge: "megaphone", body: <><b>Weekend ad is live</b><span>Facebook and Instagram</span></> },
   ],
 };
+
+// every photograph is credited on the page (Wikimedia Commons)
+const CREDITS: [string, string][] = [
+  ["Anasuyas", "https://commons.wikimedia.org/wiki/File:Sourdough_bread.jpg"],
+  ["Andy Li", "https://commons.wikimedia.org/wiki/File:Almond_croissant_-_Workshop_Coffee_Lab_2025-06-27.jpg"],
+  ["Fæ", "https://commons.wikimedia.org/wiki/File:Home_made_sourdough_cob.jpg"],
+  ["Jameswasswa", "https://commons.wikimedia.org/wiki/File:Cooling_time_for_coffee.jpg"],
+  ["Tess Mattew", "https://commons.wikimedia.org/wiki/File:2020.05.30_Vintage_Embroidered_Hangers_from_Germany.jpg"],
+  ["Smriti tripathi", "https://commons.wikimedia.org/wiki/File:Indian-dupioni-silk-fabrics.JPG"],
+];
 
 const BADGES: Record<string, string> = {
   lock: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z",
@@ -58,6 +52,7 @@ const BADGES: Record<string, string> = {
   send: "M4 12l16-8-6 16-3-7z",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   megaphone: "M4 10v4h3l7 4V6L7 10zM17 9a3 3 0 0 1 0 6",
+  heart: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
 };
 
 export default function ServiceSpin({ services }: { services: SpinService[] }) {
@@ -65,6 +60,8 @@ export default function ServiceSpin({ services }: { services: SpinService[] }) {
   const [prev, setPrev] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [seen, setSeen] = useState(false);
+  // the first card only turns in once the section is on screen, so its story plays where it can be seen
+  const [started, setStarted] = useState(false);
   const [still, setStill] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -83,7 +80,13 @@ export default function ServiceSpin({ services }: { services: SpinService[] }) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setSeen(e.isIntersecting);
+        if (e.isIntersecting) setStarted(true);
+      },
+      { threshold: 0.35 },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -151,21 +154,23 @@ export default function ServiceSpin({ services }: { services: SpinService[] }) {
         </a>
       </div>
 
+      <div className="spin-right">
       <div className="spin-stage" id="spin-stage" role="tabpanel" aria-labelledby={`spin-tab-${services[active].id}`}>
         {services.map((s, i) => (
           <div key={s.id} className={`spin-wash w-${s.id}${i === active ? " is-on" : ""}`} aria-hidden="true" />
         ))}
+        <div className="spin-fit">
         <div className="spin-scene">
           {services.map((s, i) => {
-            const state = i === active ? "is-on" : i === prev ? "is-out" : "";
+            const state = i === active && (started || still) ? "is-on" : i === prev ? "is-out" : "";
             return (
               <div key={s.id} className={`spin-card c-${s.id} ${state}`} aria-hidden={i !== active}>
                 <div className="spin-face">
-                  <span className="spin-word top">Your</span>
-                  <span className="spin-disc">
-                    <span className="spin-disc-ic" dangerouslySetInnerHTML={{ __html: s.icon }} />
+                  <span className="spin-word top">
+                    <span className="spin-word-ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: s.icon }} />
+                    Your {s.word}
                   </span>
-                  <span className="spin-word bottom">{s.word}</span>
+                  <SpinScreen id={s.id} />
                 </div>
                 {CHIPS[s.id].map((c, k) => (
                   <div
@@ -187,7 +192,19 @@ export default function ServiceSpin({ services }: { services: SpinService[] }) {
             );
           })}
         </div>
-        <p className="spin-note">Sample screens for an example business.</p>
+        </div>
+      </div>
+      <p className="spin-note">
+          Sample screens for example businesses. Photos via Wikimedia Commons:{" "}
+          {CREDITS.map(([who, url], i) => (
+            <span key={url}>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                {who}
+              </a>
+              {i < CREDITS.length - 1 ? ", " : "."}
+            </span>
+          ))}
+        </p>
       </div>
     </div>
   );

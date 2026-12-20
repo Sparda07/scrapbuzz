@@ -14,19 +14,22 @@ export default function ScrollFx() {
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
 
+    const last = new Map<HTMLElement, string>();
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
-      for (const el of els) {
-        if (still.matches) {
-          el.style.setProperty("--p", "1");
-          continue;
-        }
+      // read every position first, then write, so the browser lays out once per frame
+      const next = els.map((el) => {
+        if (still.matches) return "1";
         const end = Number(el.dataset.scroll || 0.3);
         const top = el.getBoundingClientRect().top;
-        const p = Math.min(1, Math.max(0, (vh - top) / (vh * (1 - end))));
-        el.style.setProperty("--p", p.toFixed(4));
-      }
+        return Math.min(1, Math.max(0, (vh - top) / (vh * (1 - end)))).toFixed(3);
+      });
+      els.forEach((el, i) => {
+        if (last.get(el) === next[i]) return;
+        last.set(el, next[i]);
+        el.style.setProperty("--p", next[i]);
+      });
     };
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(update);

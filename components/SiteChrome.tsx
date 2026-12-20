@@ -2,8 +2,8 @@ import { lockup, mark } from "@/lib/brand";
 
 // The four places a visitor can go. They sit in one floating glass pill.
 const LINKS = [
-  { href: "/#services", label: "Services" },
-  { href: "/#products", label: "Products" },
+  { href: "/services", label: "Services" },
+  { href: "/products", label: "Products" },
   { href: "/blog", label: "Blog" },
 ];
 const CONTACT = { href: "/contact", label: "Contact" };

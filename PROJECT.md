@@ -155,6 +155,55 @@ Last updated: 2026-12-18
   - The note "Sample screens for an example business." sits under it.
   - Old: the 5 tabs with working samples (`Switcher.tsx`) were removed, with their CSS. New: `components/ServiceSpin.tsx` and `.spin*` in globals.css. Checker: 0 FAIL.
 
+- **2026-12-20:** **The cards in "Pick a service" now have life inside them, each in the language of its service.** It starts when a card arrives:
+  - **Website:** the globe turns and visitors circle it; a cursor taps "Order now" and the button presses in.
+  - **CRM:** new leads fly in from every side into the disc, the "Call back" bell rings, and "Paid" pops onto the invoice.
+  - **Company apps:** a ring of tasks round the disc ticks off one by one, the "done" tick pops, and "Reorder" nudges.
+  - **AI:** waves spread from the assistant as it speaks; the answer card shows typing dots first, then the answer.
+  - **Social:** likes float up out of the disc, and the ad's megaphone shakes.
+  - Transform and opacity only; with reduced motion everything stays still. The code is `DiscFx` in `ServiceSpin.tsx`.
+
+- **2026-12-20:** **The "Pick a service" cards now use real photographs** (the owner felt the icon discs were too plain). Each card is an example business:
+  - **Website:** a bakery. The sourdough photo sits in the middle; the site screen shows a croissant photo and "Order now".
+  - **CRM:** a motorcycle garage. A moped repair photo, with a booking, a paid invoice, and a "call back" screen with a workshop photo.
+  - **Company apps:** a café. The espresso machine, with an order done and "beans running low" with a beans photo.
+  - **AI:** a customer on their phone at night. The answer comes after typing dots, and the cake order goes to the team.
+  - **Social:** a fabric boutique. The silk photo, with an Instagram post showing embroidered hangers.
+  - The service icon is a badge on the edge of the photo, and the earlier motion (orbit, leads, task ring, waves, hearts) is kept.
+  - **Photos:** 10 from Wikimedia Commons, stored in `public/spin/`. Every one is credited with a link, in the line under the card, as their licences require.
+  - On phones only 2 small screens show and the thumbnails are hidden, so the photo stays clear.
+- **2026-12-20:** **Each "Pick a service" card now shows the product itself, building and working** (the owner's idea: "on the website card, a well-designed website animating"). The photo discs are gone. The screens live in `components/SpinScreens.tsx`, and their timelines sit in the spin block of `globals.css`.
+  - **Website:** the Example Bakery site puts itself together: nav, hero photo, headline, button, then "Baked today" with 3 items. The page scrolls, a cursor taps "Add" and the cart shows 1.
+  - **CRM:** a leads board (New / Talking / Won). A "Scooter service" lead walks across to Won, the sales bars grow, and "Invoice 1042 paid" pops up.
+  - **Company apps:** "Today's orders" for a café. Orders are ticked off one by one, the progress bar fills, and "Beans running low, reorder sent" appears.
+  - **AI:** a chat. The customer asks for a cake, the typing dots show, the assistant answers, and "Order sent to the team" appears.
+  - **Social:** an Instagram-style feed. The post gets a like with floating hearts, then the feed scrolls to a reel that plays.
+  - Two small chips float beside each card on desktop (for example, "Secure checkout"); they are hidden on phones. The screens keep their last frame while the card turns away.
+  - Photos kept: bread, croissant, cob, beans, hangers, silk (all credited). The rest were deleted.
+- **2026-12-20:** A card nav (the owner's CardNav component) was tried in the header, then taken back out at the owner's request; **the navbar stays the floating glass pill** (S mark, Services / Products / Blog / Contact, running border light).
+- **2026-12-20:** **Fixed: the floating notes beside the "Pick a service" cards were cut in half at the stage edge** on most laptop widths (the card and its notes needed about 680px; the stage is 682px at most and narrower below 1280px). The notes now sit closer to the card (120px out instead of 168px), and the stage is a size container: below 660px wide the whole scene is drawn at 90%, below 590px at 80%, below 530px at 72%. Checked at 970 to 1440px: every note keeps at least 18px from the edge, on every card and at both ends of the sway.
+- **2026-12-20:** **Every link is now a real page address (`/services`, `/products`, `/blog`, `/contact`), never a `#` jump** (the owner's rule: "scrap-buzz/products", not "/#products").
+  - New page **`/services`**: a heading ("Services", one line, "Start a project"), then Pick a service, the service cards, the module board, the website build, the social steps and the hub.
+  - New page **`/products`**: the "Our own products are next" block as the page itself (its heading is the h1 there).
+  - The nav and footer links, and the hero's "See our services" button, go to these pages. The home page keeps all its sections.
+  - The hub, Pick a service and Products sections now live in `components/home/Shared.tsx`, so the home page and the new pages share them.
+  - Fixed on the way: on phones the page-top space of the blog and the new pages was too small, so the heading slid under the nav.
+  - **Rule:** no link uses `#`, ever. Even "Skip to content" is now a button (`components/SkipLink.tsx`) that moves focus to the page's content without changing the address.
+- **2026-12-20:** **Products now lists 2 products** (on `/products` and in the home page's Products block; both use `ProductsSection` in `components/home/Shared.tsx`):
+  - **Gifly**, marked **Live**: a free video downloader (Facebook, Instagram, X) and HD GIF maker. The card shows a screenshot of the real site (`public/products/gifly.jpg`, captured from https://g-ifly.vercel.app/) and a "Visit Gifly" button that opens the site in a new tab. **When Gifly gets its own domain, change the link in `Shared.tsx`.**
+  - **Pharchem**, marked **Coming soon**: the bolt mark stands in for a picture, with one line, "Our next product. More about it here soon." **Still to fill in:** what Pharchem does, and a screenshot when it is ready.
+  - The heading is now "Our own products" (was "Our own products are next").
+- **2026-12-20:** **Product cards made smaller and given motion** (the owner: too big). Two equal columns, 880px wide at most (one column, 440px, on phones); 16:9 pictures, smaller type, one line each.
+  - Gifly: the whole card is the link. On hover the card lifts 4px, an ember ring fades in, the screenshot zooms slowly and a sheen crosses it, and the arrow slides.
+  - Pharchem: the bolt floats gently and two rings keep spreading out of it ("being made"). Everything stops with reduced motion.
+- **2026-12-20:** **The home page is smooth again; phones were lagging because of the hero shards.** Measured: a phone-sized screen ran at about 25 fps. Now:
+  - `HeroShards.tsx` picks a level per device. **Desktop:** pixel ratio 1.25, 900 shards, lighter depth blur. **Small laptop:** ratio 1, 560 shards. **Phone or touch screen:** ratio 0.85, 380 shards, no depth blur, no glow, no grain, no mouse effects.
+  - It watches the first seconds; if frames run slower than about 45 fps, it steps down one level by itself.
+  - The engine already stops drawing when the hero is off screen or the tab is hidden.
+  - Results: the phone went from about 25 fps to well above 60. A desktop at 2x went from about 39 to about 60 after the step-down.
+  - On phones the nav no longer blurs what is behind it (re-blurring the moving hero every frame was costly); its glass is denser instead.
+  - `ScrollFx` now reads all positions first and then writes, and skips values that did not change, so scrolling lays the page out once per frame.
+
 ## 6. Website: current state (landing page v2)
 
 **How to run:** in `e:\scrap-buzz\website`, run `npm run dev` (development) or `npm run build` then `npm start`. Opens at http://localhost:3000.
@@ -166,7 +215,9 @@ Last updated: 2026-12-18
 - `lib/sb-core.js`: copy of the brand kit builder; `lib/brand.ts`: its server wrapper (emblem, lockup, icons)
 - `components/HeroShards.tsx`: the hero background (loads AeroShards in the browser only, brand colours, hides itself without WebGPU)
 - `components/aero/AeroShards.jsx` + `.css`: the owner's glass-shard component (vgpu, WebGPU); only change: `prepared()` around each shader
-- `components/SiteChrome.tsx`: shared nav (Services/Products/Blog/Contact) and footer
+- `components/SiteChrome.tsx`: shared nav (Services/Products/Blog/Contact, linking to /services, /products, /blog, /contact) and footer
+- `app/services/page.tsx`, `app/products/page.tsx`: the Services and Products pages
+- `components/home/Shared.tsx`: the hub, Pick a service and Products sections, shared by the pages
 - `app/blog/page.tsx`: placeholder blog page (until the CMS)
 - `components/HeroEmblem.tsx`: the services circuit stage (blocks assemble, the circuit loop, the phone list, pause button)
 - `lib/brand.ts` → `heroStage()`: builds the circuit SVG and its CSS keyframes from the brand pulse timings (loop `SB.MOTION.C = 10`). Positions: `STAGE` (1200×460), `SH` (S height), `NX/NY` (nodes), `SPEED`, `FADE_START/FADE_END`
@@ -200,7 +251,9 @@ Last updated: 2026-12-18
 - [ ] Whether the 2 in-progress projects can be shown
 - [ ] Confirm the domain (`scrap-buzz.com` is set in `layout.tsx`)
 - [ ] Where the form sends (email service / admin panel / CRM)
-- [ ] Product names, once ready
+- [x] Product names: Gifly (live), Pharchem (coming soon)
+- [ ] Pharchem: a line on what it does, and a screenshot when ready
+- [ ] Gifly's own domain, when it has one
 
 **Known checker notes (sloplint, after v2):** FAIL 58 (demo text, as before) and FAIL 73 (the hidden list under the circuit, waived); REFLEX 39b, 59, 77, 81, and 44c (a false alarm: the checker's browser cannot see the WebGPU canvas that fills the hero). Earlier: 1 FAIL (about 109 words on the services screen, most of it sample text inside the demos), 5 REFLEX (36px buttons inside the samples, the emblem counted as an "illustration", empty client screenshots, two short sections: One team and Products). Everything else passes.
 
