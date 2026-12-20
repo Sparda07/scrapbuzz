@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import SkipLink from "@/components/SkipLink";
 import { emblemCss } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -12,9 +13,7 @@ export default function Blog() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: emblemCss() }} />
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
+      <SkipLink />
       <SiteHeader />
       <main id="main">
         <section className="band blog-empty" aria-labelledby="blog-title">

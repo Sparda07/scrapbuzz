@@ -2,35 +2,18 @@ import { ClientStory, ModuleBoard, ServiceCards, SocialPlan, Statement, WebsiteB
 import HeroShards from "@/components/HeroShards";
 import Reveal from "@/components/Reveal";
 import ScrollFx from "@/components/ScrollFx";
-import ServiceHub, { type HubBranch } from "@/components/ServiceHub";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import ServiceSpin, { type SpinService } from "@/components/ServiceSpin";
-import { BLOCKS, HUB, emblemCss, icon, mark, toolIcon } from "@/lib/brand";
-
-const TABS: SpinService[] = [
-  { id: "web", word: "website", label: "Websites", line: "From a one-page site to a full online store, built to work on every phone.", icon: icon("web") },
-  { id: "crm", word: "CRM", label: "CRM systems", line: "Every lead, customer and sale in one place, so nothing slips.", icon: icon("systems") },
-  { id: "apps", word: "team app", label: "Company apps", line: "Apps your team uses every day, built around how you already work.", icon: icon("software") },
-  { id: "ai", word: "AI assistant", label: "AI chat bots", line: "A chat bot on your site that answers from your own facts, day and night.", icon: icon("ai") },
-  { id: "social", word: "social feed", label: "Social marketing", line: "Facebook and Instagram pages, content and ads, planned week by week.", icon: icon("instagram") },
-];
+import SkipLink from "@/components/SkipLink";
+import { HubSection, PickService, ProductsSection } from "@/components/home/Shared";
+import { emblemCss } from "@/lib/brand";
 
 export default function Home() {
-  const branches: HubBranch[] = HUB.map((h) => ({
-    term: BLOCKS.find((b) => b.id === h.id)!.name,
-    termIcon: icon(h.id),
-    tool: h.tool,
-    toolIcon: toolIcon(h.toolId),
-  }));
-
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: emblemCss() }} />
       <Reveal />
       <ScrollFx />
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
+      <SkipLink />
 
       <SiteHeader />
 
@@ -49,7 +32,7 @@ export default function Home() {
               <a className="button primary" href="/contact">
                 Start a project
               </a>
-              <a className="button secondary" href="#services">
+              <a className="button secondary" href="/services">
                 See our services
               </a>
             </div>
@@ -75,27 +58,10 @@ export default function Home() {
         <ClientStory />
 
         {/* 7. The hub: light running out of the S to each part of a business */}
-        <section className="band services" id="hub" aria-labelledby="hub-title">
-          <div className="container">
-            <div className="head head-center rv">
-              <h2 id="hub-title">Everything a new business needs, in one place</h2>
-            </div>
-            <ServiceHub branches={branches} mark={mark("var(--color-ink)", "var(--color-bolt)", 'aria-hidden="true"')} />
-          </div>
-        </section>
+        <HubSection />
 
         {/* 8. What we build, each with a working sample */}
-        <section className="band" id="build" aria-labelledby="build-title">
-          <div className="container">
-            <div className="head rv">
-              <h2 id="build-title">Pick a service. Watch it come together.</h2>
-              <p>Five things a new business needs, each one built around your shop.</p>
-            </div>
-            <div className="rv">
-              <ServiceSpin services={TABS} />
-            </div>
-          </div>
-        </section>
+        <PickService />
 
         {/* 9. Why one team */}
         <section className="band light" id="one-team" aria-labelledby="team-title">
@@ -115,22 +81,7 @@ export default function Home() {
         </section>
 
         {/* 11. Our own products */}
-        <section className="band products" id="products" aria-labelledby="products-title">
-          <div className="container products-grid rv">
-            <div
-              className="products-bolt"
-              aria-hidden="true"
-              dangerouslySetInnerHTML={{ __html: icon("bolt", "var(--color-bolt)") }}
-            />
-            <div>
-              <h2 id="products-title">Our own products are next</h2>
-              <p>
-                The bolt in the middle of our logo stands for software we build and run ourselves. The first products
-                will be announced here.
-              </p>
-            </div>
-          </div>
-        </section>
+        <ProductsSection />
 
       </main>
 
