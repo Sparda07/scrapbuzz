@@ -148,6 +148,13 @@ Last updated: 2026-12-18
 
 - **2026-12-19:** **Pushed to GitHub:** https://github.com/Sparda07/scrapbuzz (branch `main`). Not pushed: `node_modules`, `.next`, `.env*`, and the tool folders (`.hallmark`, `.claude`). The only Markdown file in the repo is PROJECT.md. Next step: deploy on Vercel (import the repo; the framework is detected as Next.js, the build command is `next build`, and no env vars are needed yet).
 
+- **2026-12-20:** **"Pick a service" is now a turning card** (from the owner's reference video, a phone-browser promo; only the motion was taken). Each of the 5 services has its own card in its own colour: Websites in ember, CRM in blue, Company apps in teal, AI in steel, Social in warm brown. A card reads "Your website", "Your CRM", "Your team app", "Your AI assistant" or "Your social feed", with the service icon in a disc in the middle.
+  - **The turn:** about every 4.2 s, the card turns on its axis until it is edge-on and goes; the next one comes round from the other side and settles.
+  - **Around the card:** small screens for an example business (Example Bakery, Sample Clinic and so on) float round it at different depths, so they move at different speeds as it turns. They pop in one after another, each with a small round badge, and the whole scene sways slowly.
+  - **The list on the left:** the 5 services. The active one opens with its line and a red bar that fills until the next turn; clicking or the arrow keys switch the card. It pauses on hover or focus and when off screen. With reduced motion there is no turning and no autoplay.
+  - The note "Sample screens for an example business." sits under it.
+  - Old: the 5 tabs with working samples (`Switcher.tsx`) were removed, with their CSS. New: `components/ServiceSpin.tsx` and `.spin*` in globals.css. Checker: 0 FAIL.
+
 ## 6. Website: current state (landing page v2)
 
 **How to run:** in `e:\scrap-buzz\website`, run `npm run dev` (development) or `npm run build` then `npm start`. Opens at http://localhost:3000.
@@ -163,7 +170,7 @@ Last updated: 2026-12-18
 - `app/blog/page.tsx`: placeholder blog page (until the CMS)
 - `components/HeroEmblem.tsx`: the services circuit stage (blocks assemble, the circuit loop, the phone list, pause button)
 - `lib/brand.ts` → `heroStage()`: builds the circuit SVG and its CSS keyframes from the brand pulse timings (loop `SB.MOTION.C = 10`). Positions: `STAGE` (1200×460), `SH` (S height), `NX/NY` (nodes), `SPEED`, `FADE_START/FADE_END`
-- `components/Switcher.tsx`: the 5 service tabs with working samples
+- `components/ServiceSpin.tsx`: "Pick a service", one turning card per service with floating sample screens
 - `components/StartForm.tsx`: contact form (**not connected yet**: `data-endpoint` is empty and the form says nothing was sent)
 - `components/Reveal.tsx`: the page's one scroll reveal
 - `public/`: favicon, apple-touch-icon, icon-512, og-image (from the brand folder)
@@ -179,7 +186,7 @@ Last updated: 2026-12-18
 7. Clients (`#clients`): a drifting strip of client names (now PitStop 1216, linked); no screenshot
    Design rule: no rails and no dashed lines; space and surfaces separate the sections. Take only motion from references, never layouts.
 8. Hub (`#hub`): the S chip, 6 terms, 6 deliverables, light running out
-9. What we build: 5 sample tabs
+9. Pick a service: a turning card per service (5), auto-playing, with a list to pick from
 10. One team (light band)
 12. Products
 13. (Contact form moved to `/contact`)

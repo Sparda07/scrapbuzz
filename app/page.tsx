@@ -4,15 +4,15 @@ import Reveal from "@/components/Reveal";
 import ScrollFx from "@/components/ScrollFx";
 import ServiceHub, { type HubBranch } from "@/components/ServiceHub";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import Switcher, { type Tab } from "@/components/Switcher";
+import ServiceSpin, { type SpinService } from "@/components/ServiceSpin";
 import { BLOCKS, HUB, emblemCss, icon, mark, toolIcon } from "@/lib/brand";
 
-const TABS: Tab[] = [
-  { id: "web", label: "Websites", title: "Websites", line: "From a one-page site to a full online store, built to work on every phone.", icon: icon("web") },
-  { id: "crm", label: "CRM systems", title: "CRM systems", line: "Every lead, customer and sale in one place, so nothing slips.", icon: icon("systems") },
-  { id: "apps", label: "Company apps", title: "Company apps", line: "Apps your team uses every day, built around how you already work.", icon: icon("software") },
-  { id: "ai", label: "AI chat bots", title: "AI chat bots", line: "A chat bot on your site that answers from your own facts, day and night.", icon: icon("ai") },
-  { id: "social", label: "Social marketing", title: "Social marketing", line: "Facebook and Instagram pages, content and ads, planned week by week.", icon: icon("instagram") },
+const TABS: SpinService[] = [
+  { id: "web", word: "website", label: "Websites", line: "From a one-page site to a full online store, built to work on every phone.", icon: icon("web") },
+  { id: "crm", word: "CRM", label: "CRM systems", line: "Every lead, customer and sale in one place, so nothing slips.", icon: icon("systems") },
+  { id: "apps", word: "team app", label: "Company apps", line: "Apps your team uses every day, built around how you already work.", icon: icon("software") },
+  { id: "ai", word: "AI assistant", label: "AI chat bots", line: "A chat bot on your site that answers from your own facts, day and night.", icon: icon("ai") },
+  { id: "social", word: "social feed", label: "Social marketing", line: "Facebook and Instagram pages, content and ads, planned week by week.", icon: icon("instagram") },
 ];
 
 export default function Home() {
@@ -88,11 +88,11 @@ export default function Home() {
         <section className="band" id="build" aria-labelledby="build-title">
           <div className="container">
             <div className="head rv">
-              <h2 id="build-title">Pick a service. Try the sample.</h2>
-              <p>Five things a new business needs, each shown working.</p>
+              <h2 id="build-title">Pick a service. Watch it come together.</h2>
+              <p>Five things a new business needs, each one built around your shop.</p>
             </div>
             <div className="rv">
-              <Switcher tabs={TABS} />
+              <ServiceSpin services={TABS} />
             </div>
           </div>
         </section>
