@@ -203,6 +203,22 @@ Last updated: 2026-12-18
   - Results: the phone went from about 25 fps to well above 60. A desktop at 2x went from about 39 to about 60 after the step-down.
   - On phones the nav no longer blurs what is behind it (re-blurring the moving hero every frame was costly); its glass is denser instead.
   - `ScrollFx` now reads all positions first and then writes, and skips values that did not change, so scrolling lays the page out once per frame.
+- **2026-12-22:** **New on `/services`, right under the page heading: a row of the five services that light up** (from the owner's reference, a Pinterest clip of stat cards that fill with soft colour on hover; we took only the motion, and use service names, never invented numbers). Built in `components/ServiceGlow.tsx`, styled under `.sg-` in `globals.css`.
+  - Layout: one panel split by hairlines into 5 cards. Each card has the service name large at the top with its icon, then one line and "Ask about …" at the bottom; every card links to `/contact`.
+  - On hover or keyboard focus the card fills with its own slow smoke: three soft radial blobs drift by transform only, and a soft white light leans toward the pointer. The words turn white and the icon tilts. Colours: Websites ember to orange, CRM blue, Company apps teal to mint, AI chat bots steel with a warm edge, Social warm brown to pink (tokens `--sg-*` in `:root`).
+  - The blobs only animate while their card is lit.
+  - Phones (no hover): the card in the middle of the screen lights up as you scroll. Two columns on tablets, one on phones.
+  - Without scripts the colour simply shows. With reduced motion there is no drift, only a fade.
+- **2026-12-22 (later):** **`/services` is now an explorer: pick a service and see a sample of our work** (owner's request). The home page is unchanged.
+  - **Removed from `/services`:** the old sections (the hub, Pick a service, the service cards, the module keyboard, the website build and the social plan). They still show on the home page. The page is now: heading, the five glowing cards, footer. `ServiceGlow.tsx` was replaced by `components/ServiceExplorer.tsx`.
+  - **How it works:** click a card (for example Websites). With a smooth move (the View Transitions API), that card goes to the top left and the other four drop into a list below it, in order. A preview panel opens beside it. Clicking another card in the list swaps the preview. The × button or Esc brings back the row of five. On phones the preview opens under the cards and the page scrolls to it.
+  - **Each preview has two tabs:** the side customers see and the side the owner runs (the backend). Everything is animated with transform/opacity only and plays again on each switch. Everything is an example business, labelled "Sample screens for example businesses"; no real clients or numbers.
+    - **Websites:** "Example Bakery" site (the page scrolls, Add on a croissant, the cart badge, an "Order 1042 placed" toast). Backend: an orders table, site health (SSL, backup, speed, uptime), a visitors sparkline, a server log.
+    - **CRM:** a sales board where "Rahim Motors" walks from New to Won, plus the customer's timeline. Backend: an automation flow (form → CRM → WhatsApp → task) with a moving pulse, follow-ups for today, a leads chart.
+    - **Company apps:** the staff phone app (shift, tasks ticking off, clock out) plus a manager view and a shift request that gets approved. Backend: stock levels (coffee beans low), cups by hour, a "what happened" feed.
+    - **AI chat bots:** the chat widget on a bakery site (delivery question, cake order with typing dots, order sent to the team). Backend: what it knows (menu, hours, delivery, cake orders), chats by day, chats handed to a person.
+    - **Social marketing:** an example.boutique profile (a post gets liked, a grid). Backend: the week's posting plan and a "Weekend sale" ad with budget and reach.
+  - Files: `components/ServiceExplorer.tsx` (the cards, the move, the tabs) and `components/ServicePreviews.tsx` (the 10 screens). Styles are under `.sx-` and `.sxp-` in `globals.css`. Photos are from Wikimedia Commons and are credited under the panel. Reduced motion: the screens show their end state with no movement. The hover glow only applies on devices that can hover.
 
 ## 6. Website: current state (landing page v2)
 
@@ -222,6 +238,7 @@ Last updated: 2026-12-18
 - `components/HeroEmblem.tsx`: the services circuit stage (blocks assemble, the circuit loop, the phone list, pause button)
 - `lib/brand.ts` → `heroStage()`: builds the circuit SVG and its CSS keyframes from the brand pulse timings (loop `SB.MOTION.C = 10`). Positions: `STAGE` (1200×460), `SH` (S height), `NX/NY` (nodes), `SPEED`, `FADE_START/FADE_END`
 - `components/ServiceSpin.tsx`: "Pick a service", one turning card per service with floating sample screens
+- `components/ServiceExplorer.tsx` + `components/ServicePreviews.tsx`: the /services explorer (pick a card, see the front and back sample)
 - `components/StartForm.tsx`: contact form (**not connected yet**: `data-endpoint` is empty and the form says nothing was sent)
 - `components/Reveal.tsx`: the page's one scroll reveal
 - `public/`: favicon, apple-touch-icon, icon-512, og-image (from the brand folder)
