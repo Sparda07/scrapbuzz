@@ -232,6 +232,28 @@ Last updated: 2026-12-18
   - **Phones:** 2 columns on tablets; on small phones the tiles and columns stack one per row.
   - **New pages:** `/privacy` (what we collect, what we do not collect: no tracking cookies and no analytics, how we use and share it, data in the systems we build for clients, how long we keep it, your choices) and `/terms` (working with us is set by the written project agreement, samples are example businesses, our products, use of the site, links, liability). These are drafts written from what we know; a lawyer should check them.
   - **Also:** `/contact` now shows the real email. Contact details live in one file, `lib/contact.ts`. Footer styles are under `.foot-` and legal page styles under `.legal` in `globals.css`.
+- **2026-12-25:** **Pages rebuilt for business owners, and the contact form now has a backend** (owner's request: "a business owner should understand what we do, what we can do for their business, and what they gain").
+  - **Home:** the "One team, so the parts fit" light band is replaced by **"What we do for your business"** (`components/home/BusinessGoals.tsx`, styles `.biz-` and `.bg-`).
+    - On the left, 5 problems in the owner's own words: "More customers should find us online", "Enquiries keep slipping through", "My team runs on paper and Excel", "Customers message when we are closed", "Not enough people know our name".
+    - On the right, a panel for the chosen problem: **Today** (what it costs them), **What we build**, **What changes for you** (3 ticks), **Works with** (the other services), and "See a sample", which opens `/services?s=…`.
+    - It moves on by itself every 7 s while on screen, with a thin ember line filling under the active problem. It stops as soon as the visitor touches it. It is keyboard-friendly (arrow keys), and with reduced motion it stays still.
+    - Under it, three "one team" points: one plan, one team to call, every part connected.
+  - **Products (`/products`):** a new page.
+    - A hero: "Products we build and run", Try Gifly and Build a product with us buttons. On the right, the Gifly screenshot floats and leans toward the pointer (`components/Tilt.tsx`), the Pharchem card waits behind it with a light passing over it, and chips float round it (HD MP4, No sign-up, No watermark, GIF maker).
+    - A **Gifly** section: the screenshot with tilt, Live, 4 features taken from Gifly's own site (HD downloads from Facebook, Instagram and X; GIF maker; phone, tablet or PC; free, no sign-up, no watermark), Visit Gifly, and "YouTube support is coming soon".
+    - A **Pharchem** section: Coming soon, a "Tell me when it launches" email button, and a blueprint that keeps assembling itself, with an "In the works" bar.
+    - A light invite band: "Have an idea for a product?" with Talk to us.
+  - **Blog:** "Coming soon" in large letters that rise in one by one, then a slow wave runs through them. Under it, "Notes for new businesses on …" with the topic word turning over (websites, CRM systems, company apps, AI chat bots, social marketing). Beside it, three post cards write themselves line by line.
+  - **Contact:** a new page with "Tell us about your business" and `components/ContactPlanner.tsx`.
+    - The form has 3 numbered parts: 1, what you need (6 tiles with icons); 2, about the business (name and what it does, plus when to start: as soon as possible, in 1 to 3 months, just exploring); 3, how to reach you (name, email, phone or WhatsApp, message).
+    - A progress line along the top fills as the parts are done, and each part's number turns ember when it is done.
+    - **Beside it, "Your plan so far":** the S in the middle with the 5 services round it. Each service picked lights up and a line of light runs out to it. A live summary reads back the choices, for example "Website + CRM system, for Rahim Motors, in 1 to 3 months". Then "What happens next" (reply by email, a short call, a written plan with price and timeline), then the email.
+    - After sending, there is a thank-you screen.
+    - The old `StartForm.tsx` was removed.
+  - **Backend: `app/api/contact/route.ts`** (POST).
+    - It checks the fields, ignores bots (a hidden field), refuses repeat posts from one address within 20 s, and emails the enquiry through **Resend**, with reply-to set to the customer.
+    - **Set in Vercel:** `RESEND_API_KEY` (required), `CONTACT_TO` (default info@scrap-buzz.com) and `CONTACT_FROM` (a sender on a domain verified in Resend, such as `Scrap-Buzz <hello@scrap-buzz.com>`).
+    - Without the key the form says it could not send and offers **"Send the same details by email"** (a mailto with everything filled in), so no enquiry is lost.
 
 ## 6. Website: current state (landing page v2)
 
@@ -282,7 +304,8 @@ Last updated: 2026-12-18
 - [ ] Confirm the website promises: SSL, daily backups, firewall, "you own the code"
 - [ ] Whether the 2 in-progress projects can be shown
 - [ ] Confirm the domain (`scrap-buzz.com` is set in `layout.tsx`)
-- [ ] Where the form sends (email service / admin panel / CRM)
+- [x] Where the form sends: email through Resend (`app/api/contact/route.ts`)
+- [ ] In Vercel: add `RESEND_API_KEY` (and verify scrap-buzz.com in Resend so `CONTACT_FROM` can use it)
 - [x] Product names: Gifly (live), Pharchem (coming soon)
 - [ ] Pharchem: a line on what it does, and a screenshot when ready
 - [ ] Gifly's own domain, when it has one
