@@ -4,6 +4,7 @@ import SkipLink from "@/components/SkipLink";
 import StartForm from "@/components/StartForm";
 import Reveal from "@/components/Reveal";
 import { emblemCss } from "@/lib/brand";
+import { EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Contact | Scrap-Buzz",
@@ -26,9 +27,7 @@ export default function Contact() {
                 <div>
                   <dt>Email</dt>
                   <dd>
-                    <span className="fill" data-fill="email">
-                      Email address to add
-                    </span>
+                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                   </dd>
                 </div>
                 <div>

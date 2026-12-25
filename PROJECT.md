@@ -219,6 +219,19 @@ Last updated: 2026-12-18
     - **AI chat bots:** the chat widget on a bakery site (delivery question, cake order with typing dots, order sent to the team). Backend: what it knows (menu, hours, delivery, cake orders), chats by day, chats handed to a person.
     - **Social marketing:** an example.boutique profile (a post gets liked, a grid). Backend: the week's posting plan and a "Weekend sale" ad with budget and reach.
   - Files: `components/ServiceExplorer.tsx` (the cards, the move, the tabs) and `components/ServicePreviews.tsx` (the 10 screens). Styles are under `.sx-` and `.sxp-` in `globals.css`. Photos are from Wikimedia Commons and are credited under the panel. Reduced motion: the screens show their end state with no movement. The hover glow only applies on devices that can hover.
+- **2026-12-22 (later):** **Soft light beams behind the `/services` heading** (owner's reference: React Bits Pro "Blurred Rays"; that is a paid component, so only the idea was taken and our own light CSS version was built). 11 soft vertical beams, mostly cool glacier and frost with two warm ember beams. They come in one by one, then each slowly widens, narrows and dims out of step with the others (7 to 10 s). **More motion added (owner's request):** each beam also sways slowly from side to side (neighbours go opposite ways, so the light seems to cross and part), and now and then a soft oval of brighter light runs down a beam, each on its own clock. Measured about 130 fps on desktop. They fade out toward the cards. Transform/opacity only, no canvas or WebGL. On phones only half the beams show. With reduced motion they stand still. Values live in `RAYS` in `app/services/page.tsx`, styles under `.rays` in `globals.css`.
+- **2026-12-22 (later):** **New footer on every page** (owner's reference: a Pinterest clip of a black footer by Visuvate/Details.so, with a four-column hairline grid, a row of social tiles and a large logo in fog). We took the idea, not the layout, and made it ours:
+  - **On top:** our S mark, large, lifting into place as the footer scrolls in (CSS scroll-driven; browsers without it show it still). Its lower part fades into the dark, and a soft ember light breathes up from the grid's top edge.
+  - **Grid:** one rounded panel split by hairlines. **Row 1 has 4 tiles:** Email (live, `mailto:info@scrap-buzz.com`), WhatsApp, Instagram and Facebook (these 3 show "Link coming soon" and are not links until their addresses are added). A live tile fills with an ember tint from the bottom on hover, its icon turns ember and the arrow leans out. **Row 2 has 4 columns:**
+    - Services: the 5 services, each linking to `/services?s=web|crm|apps|ai|social`, which opens that sample straight away;
+    - Products: Gifly (Live, its site), Pharchem (Coming soon), All products;
+    - Company: Blog, Start a project, Privacy policy, Terms and conditions;
+    - Contact: the email, "Clients in Bangladesh and abroad. We work in English.", and a Start a project button.
+    Links draw a hairline underneath on hover.
+  - **Base:** the lockup, the one-line description, and "© year Scrap-Buzz. All rights reserved."
+  - **Phones:** 2 columns on tablets; on small phones the tiles and columns stack one per row.
+  - **New pages:** `/privacy` (what we collect, what we do not collect: no tracking cookies and no analytics, how we use and share it, data in the systems we build for clients, how long we keep it, your choices) and `/terms` (working with us is set by the written project agreement, samples are example businesses, our products, use of the site, links, liability). These are drafts written from what we know; a lawyer should check them.
+  - **Also:** `/contact` now shows the real email. Contact details live in one file, `lib/contact.ts`. Footer styles are under `.foot-` and legal page styles under `.legal` in `globals.css`.
 
 ## 6. Website: current state (landing page v2)
 
@@ -261,7 +274,9 @@ Last updated: 2026-12-18
 14. Footer
 
 **Still to fill in (slots on the page)**
-- [ ] Email address and WhatsApp number
+- [x] Email: info@scrap-buzz.com (in the footer, on /contact and on the legal pages)
+- [ ] WhatsApp, Instagram and Facebook links (put each one in `href` in `lib/contact.ts`; the footer tile turns into a link by itself)
+- [ ] Have a lawyer read /privacy and /terms, and add the company's legal name, address and which country's law applies
 - [x] Live client site: PitStop 1216, https://pitstop1216.com/ (screenshot captured)
 - [ ] **A quote from PitStop 1216** (their own words, plus the person's name and role)
 - [ ] Confirm the website promises: SSL, daily backups, firewall, "you own the code"
