@@ -5,7 +5,67 @@ import ScrollFx from "@/components/ScrollFx";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import SkipLink from "@/components/SkipLink";
 import { HubSection, PickService, ProductsSection } from "@/components/home/Shared";
-import { emblemCss } from "@/lib/brand";
+import BusinessGoals, { type Goal } from "@/components/home/BusinessGoals";
+import { emblemCss, icon } from "@/lib/brand";
+
+// The owner's problems, in their words, and what each one turns into once we build for it.
+const GOALS: Goal[] = [
+  {
+    id: "web",
+    goal: "More customers should find us online",
+    service: "Website",
+    today: "People search for you, find an old Facebook page or nothing at all, and buy from someone else.",
+    build: "A website made for phones, with your prices, photos and a way to order or book.",
+    gains: ["Customers can order or book at any hour", "You look as trustworthy as the big names", "Every enquiry reaches your inbox or your CRM"],
+    with: ["CRM", "AI chat bot", "Social"],
+    href: "/services?s=web",
+    icon: icon("web"),
+  },
+  {
+    id: "crm",
+    goal: "Enquiries keep slipping through",
+    service: "CRM system",
+    today: "Leads arrive on Facebook, WhatsApp, calls and the website, and some are simply forgotten.",
+    build: "A CRM that gathers every enquiry in one list, with who is handling it and when to follow up.",
+    gains: ["Every lead has an owner and a next step", "A reminder before a customer goes cold", "You see which channel brings the sales"],
+    with: ["Website", "Company app"],
+    href: "/services?s=crm",
+    icon: icon("systems"),
+  },
+  {
+    id: "apps",
+    goal: "My team runs on paper and Excel",
+    service: "Company app",
+    today: "Attendance, stock and orders live in notebooks and spreadsheets, and the numbers never match.",
+    build: "An app for your staff and managers: shifts, tasks, stock and reports in one place.",
+    gains: ["You see the whole day without calling round", "A warning before stock runs out", "Reports are ready when you need them"],
+    with: ["CRM", "Website"],
+    href: "/services?s=apps",
+    icon: icon("software"),
+  },
+  {
+    id: "ai",
+    goal: "Customers message when we are closed",
+    service: "AI chat bot",
+    today: "Questions arrive at night and on holidays, and by morning the customer has gone elsewhere.",
+    build: "An AI chat bot that answers from your own prices and policies, in English and Bangla.",
+    gains: ["Answers in seconds, day and night", "Hard questions handed to your staff", "Your team stops typing the same replies"],
+    with: ["Website", "CRM"],
+    href: "/services?s=ai",
+    icon: icon("ai"),
+  },
+  {
+    id: "social",
+    goal: "Not enough people know our name",
+    service: "Social marketing",
+    today: "Posts go out when someone has time, and ad money is spent without knowing what worked.",
+    build: "A planned month of posts, reels and ads on Facebook and Instagram that send people to your shop.",
+    gains: ["A steady, planned presence every week", "Ads shown to the people who buy", "A report each month on what worked"],
+    with: ["Website", "AI chat bot"],
+    href: "/services?s=social",
+    icon: icon("instagram"),
+  },
+];
 
 export default function Home() {
   return (
@@ -63,20 +123,30 @@ export default function Home() {
         {/* 8. What we build, each with a working sample */}
         <PickService />
 
-        {/* 9. Why one team */}
-        <section className="band light" id="one-team" aria-labelledby="team-title">
-          <div className="container team-grid">
-            <h2 id="team-title" className="rv">One team, so the parts fit</h2>
-            <div className="team-copy rv">
-              <p className="statement">
-                The website sends leads to your CRM. The chat bot answers from the same facts. The posts send people to
-                the same shop.
-              </p>
-              <p>
-                When one team builds all of it, nothing has to be glued together later, and you have one number to call
-                when something needs to change.
-              </p>
+        {/* 9. What we do for your business: the owner's problem, what we build, what changes */}
+        <section className="band light" id="for-business" aria-labelledby="biz-title">
+          <div className="container">
+            <div className="biz-head rv">
+              <h2 id="biz-title">What we do for your business</h2>
+              <p>Pick what is holding the business back. Here is what we build for it, and what changes for you.</p>
             </div>
+            <div className="rv">
+              <BusinessGoals goals={GOALS} />
+            </div>
+            <ul className="biz-team rv" aria-label="Why one team">
+              <li>
+                <b>One plan for the whole business</b>
+                <span>We map the website, system and marketing together before anything is built.</span>
+              </li>
+              <li>
+                <b>One team to call</b>
+                <span>When something needs to change, you talk to the people who built it.</span>
+              </li>
+              <li>
+                <b>Every part connected</b>
+                <span>The website sends leads to your CRM, and the chat bot answers from the same facts.</span>
+              </li>
+            </ul>
           </div>
         </section>
 
