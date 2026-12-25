@@ -54,6 +54,14 @@ export default function ServiceExplorer({ services }: { services: ExplorerServic
   };
   const close = () => morph(() => setSel(null));
 
+  // A link such as /services?s=crm (from the footer) opens that service's sample straight away.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("s");
+    if (!id || !services.some((s) => s.id === id)) return;
+    setSel(id);
+    window.setTimeout(() => rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+  }, [services]);
+
   useEffect(() => {
     if (!sel) return;
     const onKey = (e: KeyboardEvent) => {
