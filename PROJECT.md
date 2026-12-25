@@ -243,6 +243,13 @@ Last updated: 2026-12-18
     - A **Gifly** section: the screenshot with tilt, Live, 4 features taken from Gifly's own site (HD downloads from Facebook, Instagram and X; GIF maker; phone, tablet or PC; free, no sign-up, no watermark), Visit Gifly, and "YouTube support is coming soon".
     - A **Pharchem** section: Coming soon, a "Tell me when it launches" email button, and a blueprint that keeps assembling itself, with an "In the works" bar.
     - A light invite band: "Have an idea for a product?" with Talk to us.
+    - **Background animation (added later, owner's request):** the three dark sections (hero, Gifly, Pharchem) share one moving background layer (`.pbg` in `globals.css`):
+      - a faint grid, strongest in the middle;
+      - a soft band of light travelling down the page every 14 s;
+      - three large glows drifting slowly (ember top right, blue on the left, ember at the bottom);
+      - 34 small sparks rising and fading, each on its own clock (mostly glacier, some ember; half of them on phones);
+      - three thin streaks of light that cross the dark now and then.
+      All transform/opacity; measured about 140 fps on desktop and in a phone-sized window. With reduced motion it stands still.
   - **Blog:** "Coming soon" in large letters that rise in one by one, then a slow wave runs through them. Under it, "Notes for new businesses on …" with the topic word turning over (websites, CRM systems, company apps, AI chat bots, social marketing). Beside it, three post cards write themselves line by line.
   - **Contact:** a new page with "Tell us about your business" and `components/ContactPlanner.tsx`.
     - The form has 3 numbered parts: 1, what you need (6 tiles with icons); 2, about the business (name and what it does, plus when to start: as soon as possible, in 1 to 3 months, just exploring); 3, how to reach you (name, email, phone or WhatsApp, message).

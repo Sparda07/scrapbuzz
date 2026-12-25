@@ -32,6 +32,22 @@ const svg = (paths: string) =>
   `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const k = (n: number) => ({ "--k": n }) as CSSProperties;
 
+// Sparks spread over the dark sections: fixed positions and timings, worked out once, so every visit looks the same.
+const SPARKS: CSSProperties[] = Array.from({ length: 34 }, (_, i) => {
+  const r = (n: number) => {
+    const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  return {
+    "--x": `${(r(1) * 100).toFixed(1)}%`,
+    "--y": `${(8 + r(2) * 88).toFixed(1)}%`,
+    "--s": `${(2.5 + r(3) * 3).toFixed(1)}px`,
+    "--t": `${(9 + r(4) * 9).toFixed(1)}s`,
+    "--d": `${(-r(5) * 18).toFixed(1)}s`,
+    "--c": r(6) > 0.7 ? "var(--ember-400)" : "var(--glacier)",
+  } as CSSProperties;
+});
+
 export default function Products() {
   return (
     <>
@@ -39,6 +55,22 @@ export default function Products() {
       <SkipLink />
       <SiteHeader />
       <main id="main">
+        {/* the three dark sections share one moving background: a faint grid, a light passing down it,
+            slow glows, rising sparks and the odd streak of light */}
+        <div className="pbg">
+          <div className="pbg-bg" aria-hidden="true">
+            <span className="pbg-grid" />
+            <span className="pbg-scan" />
+            <span className="pbg-orb pbg-orb-0" />
+            <span className="pbg-orb pbg-orb-1" />
+            <span className="pbg-orb pbg-orb-2" />
+            {SPARKS.map((d, i) => (
+              <span className="pbg-dot" style={d} key={i} />
+            ))}
+            {[0, 1, 2].map((i) => (
+              <span className={`pbg-streak pbg-streak-${i}`} key={i} />
+            ))}
+          </div>
         {/* hero: the headline beside a small stage, Gifly in front, Pharchem waiting behind it */}
         <section className="band ph" aria-labelledby="page-title">
           <div className="container ph-grid">
@@ -139,6 +171,7 @@ export default function Products() {
             </div>
           </div>
         </section>
+        </div>
 
         {/* invite */}
         <section className="band light pc" aria-labelledby="pc-title">
