@@ -3903,6 +3903,143 @@ button.sg-card {
 }
 
 /* ---------- products page ---------- */
+/* one moving background behind the products page's dark sections */
+.pbg {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--color-paper);
+}
+.pbg > .band {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.pbg-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* a faint grid, strongest in the middle of the page */
+.pbg-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(oklch(from var(--glacier) l c h / 0.05) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, oklch(from var(--glacier) l c h / 0.05) 1px, transparent 1px) 0 0 / 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, var(--ink), transparent);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, var(--ink), transparent);
+}
+/* a soft band of light travels down the page, over and over */
+.pbg-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 320px;
+  background: linear-gradient(to bottom, transparent, oklch(from var(--glacier) l c h / 0.07) 50%, transparent);
+  transform: translateY(-320px);
+  animation: pbg-scan 14s linear infinite;
+}
+@keyframes pbg-scan {
+  to { transform: translateY(2600px); }
+}
+.pbg-orb {
+  position: absolute;
+  width: 760px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.pbg-orb-0 {
+  top: -220px;
+  right: -200px;
+  background: radial-gradient(closest-side, oklch(from var(--ember-400) l c h / 0.16), transparent);
+  animation: pbg-drift-0 22s ease-in-out infinite alternate;
+}
+.pbg-orb-1 {
+  top: 34%;
+  left: -300px;
+  background: radial-gradient(closest-side, oklch(from var(--tint-1) l c h / 0.55), transparent);
+  animation: pbg-drift-1 26s ease-in-out infinite alternate;
+}
+.pbg-orb-2 {
+  bottom: -200px;
+  right: -160px;
+  background: radial-gradient(closest-side, oklch(from var(--ember-400) l c h / 0.1), transparent);
+  animation: pbg-drift-2 20s ease-in-out infinite alternate;
+}
+@keyframes pbg-drift-0 {
+  to { transform: translate(-160px, 120px) scale(1.12); }
+}
+@keyframes pbg-drift-1 {
+  to { transform: translate(220px, -80px) scale(0.9); }
+}
+@keyframes pbg-drift-2 {
+  to { transform: translate(-200px, -140px) scale(1.1); }
+}
+/* sparks drift up and fade, each on its own clock */
+.pbg-dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px 1px var(--c);
+  opacity: 0;
+  animation: pbg-rise var(--t) linear var(--d) infinite;
+}
+@keyframes pbg-rise {
+  0% { opacity: 0; transform: translateY(0); }
+  15% { opacity: 0.95; }
+  70% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-300px); }
+}
+/* now and then a thin streak of light crosses the dark */
+.pbg-streak {
+  position: absolute;
+  width: 220px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, oklch(from var(--glacier) l c h / 0.7), transparent);
+  rotate: -18deg;
+  opacity: 0;
+  animation: pbg-streak 11s var(--ease-out) infinite;
+}
+.pbg-streak-0 { top: 12%; left: 8%; animation-delay: 2s; }
+.pbg-streak-1 { top: 46%; left: 52%; animation-delay: 6s; }
+.pbg-streak-2 { top: 78%; left: 20%; animation-delay: 9.5s; }
+@keyframes pbg-streak {
+  0% { opacity: 0; transform: translateX(0); }
+  2% { opacity: 1; }
+  9% { opacity: 0; transform: translateX(420px); }
+  100% { opacity: 0; transform: translateX(420px); }
+}
+@media (max-width: 40rem) {
+  .pbg-orb {
+    width: 480px;
+  }
+  .pbg-dot:nth-child(even) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pbg-scan,
+  .pbg-orb,
+  .pbg-dot,
+  .pbg-streak {
+    animation: none;
+  }
+  .pbg-scan,
+  .pbg-streak {
+    display: none;
+  }
+  .pbg-dot {
+    opacity: 0.35;
+  }
+}
 .band.ph {
   border-top: 0;
   padding-top: calc(var(--space-3xl) + 60px);
