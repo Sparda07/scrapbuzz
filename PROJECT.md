@@ -190,7 +190,7 @@ Last updated: 2026-12-27
   - Fixed on the way: on phones the page-top space of the blog and the new pages was too small, so the heading slid under the nav.
   - **Rule:** no link uses `#`, ever. Even "Skip to content" is now a button (`components/SkipLink.tsx`) that moves focus to the page's content without changing the address.
 - **2026-12-20:** **Products now lists 2 products** (on `/products` and in the home page's Products block; both use `ProductsSection` in `components/home/Shared.tsx`):
-  - **Gifly**, marked **Live**: a free video downloader (Facebook, Instagram, X) and HD GIF maker. The card shows a screenshot of the real site (`public/products/gifly.jpg`, captured from https://g-ifly.vercel.app/) and a "Visit Gifly" button that opens the site in a new tab. **When Gifly gets its own domain, change the link in `Shared.tsx`.**
+  - **Gifly**, marked **Live**: a free video downloader (Facebook, Instagram, X) and HD GIF maker. The card shows a screenshot of the real site (`public/products/gifly.jpg`, captured from https://g-ifly.vercel.app/) and a "Visit Gifly" button that opens the site in a new tab. **Since 2026-12-27 Gifly lives at https://gifly.scrap-buzz.com** (see the work log); the links in `Shared.tsx`, `SiteChrome.tsx` and `app/products/page.tsx` point there.
   - **Pharchem**, marked **Coming soon**: the bolt mark stands in for a picture, with one line, "Our next product. More about it here soon." **Still to fill in:** what Pharchem does, and a screenshot when it is ready.
   - The heading is now "Our own products" (was "Our own products are next").
 - **2026-12-20:** **Product cards made smaller and given motion** (the owner: too big). Two equal columns, 880px wide at most (one column, 440px, on phones); 16:9 pictures, smaller type, one line each.
@@ -268,6 +268,26 @@ Last updated: 2026-12-27
     - It checks the fields, ignores bots (a hidden field), refuses repeat posts from one address within 20 s, and emails the enquiry through **Resend**, with reply-to set to the customer.
     - **Set in Cloudflare** (Workers & Pages > scrap-buzz > Settings > Variables and Secrets): `RESEND_API_KEY` (required, as a secret), `CONTACT_TO` (default info@scrap-buzz.com) and `CONTACT_FROM` (a sender on a domain verified in Resend, such as `Scrap-Buzz <hello@scrap-buzz.com>`).
     - Without the key the form says it could not send and offers **"Send the same details by email"** (a mailto with everything filled in), so no enquiry is lost.
+- **2026-12-27:** **Gifly moved to its own address: https://gifly.scrap-buzz.com** (owner's request).
+  - **Why it stays on Vercel:**
+    - Gifly (repo `Sparda07/GIfly`, local folder `E:\SaaS\links`, Vercel project `g-ifly`) uses a Vercel **Python** function (`api/resolve.py`, yt-dlp) for Facebook, Instagram and X downloads. That cannot run on Cloudflare Workers.
+    - So only the address moved. The app, its code and its Vercel deploys are unchanged.
+  - **What was done:**
+    - In Vercel (g-ifly > Settings > Domains), `gifly.scrap-buzz.com` was added to Production.
+    - In Cloudflare DNS, a CNAME `gifly` was added pointing to `0d5fa519aab4d07f.vercel-dns-017.com`, **DNS only** (proxy off, as Vercel asks). Vercel issued the SSL certificate.
+    - The old `g-ifly.vercel.app` now redirects (308) to `gifly.scrap-buzz.com`, keeping the path.
+    - The website's Gifly links (nav footer, home Products card, `/products`) now point to the new address.
+  - **Checked:**
+    - `https://gifly.scrap-buzz.com/` and `/contact` answer 200, and the page renders in Chrome.
+    - `/api/resolve` (the Python function) answers. It gives 400 for an empty link, as it should; a real video download was not tried.
+    - `http://` goes to `https://`, and the old address redirects.
+  - **Notes for later:**
+    - Clerk in Gifly is still a development instance, which works on any domain. A Clerk production instance needs a domain we own, and gifly.scrap-buzz.com now is one.
+    - When the YouTube media worker is hosted, its `ALLOWED_ORIGIN` must include `https://gifly.scrap-buzz.com`.
+    - `/favicon.ico` on Gifly answers 404; this was already so on the old address.
+  - **Also noticed:**
+    - Vercel still has a project **`scrapbuzz`** connected to `Sparda07/scrapbuzz`, left from the earlier Vercel plan. It builds every push and serves a second copy of this website at `scrapbuzz.vercel.app`.
+    - The real site is on Cloudflare, so that project can be disconnected or deleted (owner to decide).
 - **2026-12-27:** **Hosting moved to Cloudflare** (owner's request: "go live today; Cloudflare is logged in"). Vercel is no longer the plan.
   - **Why Cloudflare:** the domain `scrap-buzz.com` is already on the owner's Cloudflare account (free plan). Its DNS only had the Zoho mail records (3 MX, SPF, DKIM, Zoho verification), so there was no old website to clash with and mail is untouched.
   - **How it runs:** as a Cloudflare **Worker** named `scrap-buzz`, built with the OpenNext adapter (`@opennextjs/cloudflare` 1.21.2, with `wrangler` 4.177). Next.js's own docs point to this for Cloudflare.
