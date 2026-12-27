@@ -286,6 +286,17 @@ Last updated: 2026-12-27
     - The form API answers 422 for bad input and 503 without the key.
     - The products waves draw.
     - The worker is 910 KiB gzipped. The free limit is 3 MiB.
+  - **LIVE: https://scrap-buzz.com** (deployed 2026-12-27 with `npm run deploy` from the owner's PC).
+    - Wrangler was signed in to the owner's Cloudflare account with only the permissions a deploy needs: Workers, routes, zone read and SSL. Billing, email, D1 and the rest were left out.
+    - Cloudflare made the DNS records and certificates for both domains itself.
+  - **Checked on the live site:**
+    - All 7 pages answer 200, an unknown page 404, and www.scrap-buzz.com 308 to scrap-buzz.com.
+    - The form API answers 422 for bad input and 503 (no key yet).
+    - In Chrome, no failed files and the products waves draw.
+  - **Still to do:**
+    - Pushing to GitHub does not deploy. After each push, run `npm run deploy`, or later connect the repo in Cloudflare (Workers Builds: build `npx opennextjs-cloudflare build`, deploy `npx opennextjs-cloudflare deploy`).
+    - `http://` is not yet forced to https (Cloudflare's "Always Use HTTPS" is off).
+    - The form needs `RESEND_API_KEY`.
 
 ## 6. Website: current state (landing page v2)
 
@@ -335,7 +346,7 @@ Last updated: 2026-12-27
 - [ ] **A quote from PitStop 1216** (their own words, plus the person's name and role)
 - [ ] Confirm the website promises: SSL, daily backups, firewall, "you own the code"
 - [ ] Whether the 2 in-progress projects can be shown
-- [ ] Confirm the domain (`scrap-buzz.com` is set in `layout.tsx`)
+- [x] Domain: live on https://scrap-buzz.com (Cloudflare Worker `scrap-buzz`, since 2026-12-27)
 - [x] Where the form sends: email through Resend (`app/api/contact/route.ts`)
 - [ ] In Cloudflare: add `RESEND_API_KEY` as a secret (and verify scrap-buzz.com in Resend so `CONTACT_FROM` can use it)
 - [x] Product names: Gifly (live), Pharchem (coming soon)
