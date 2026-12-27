@@ -289,13 +289,13 @@ Last updated: 2026-12-27
   - **LIVE: https://scrap-buzz.com** (deployed 2026-12-27 with `npm run deploy` from the owner's PC).
     - Wrangler was signed in to the owner's Cloudflare account with only the permissions a deploy needs: Workers, routes, zone read and SSL. Billing, email, D1 and the rest were left out.
     - Cloudflare made the DNS records and certificates for both domains itself.
+    - **Always Use HTTPS is on** (owner's yes, 2026-12-27): `http://` answers 301 to `https://`. `http://www` reaches `https://scrap-buzz.com` in 2 hops, with no loops.
   - **Checked on the live site:**
     - All 7 pages answer 200, an unknown page 404, and www.scrap-buzz.com 308 to scrap-buzz.com.
     - The form API answers 422 for bad input and 503 (no key yet).
     - In Chrome, no failed files and the products waves draw.
   - **Still to do:**
     - Pushing to GitHub does not deploy. After each push, run `npm run deploy`, or later connect the repo in Cloudflare (Workers Builds: build `npx opennextjs-cloudflare build`, deploy `npx opennextjs-cloudflare deploy`).
-    - `http://` is not yet forced to https (Cloudflare's "Always Use HTTPS" is off).
     - The form needs `RESEND_API_KEY`.
 
 ## 6. Website: current state (landing page v2)
