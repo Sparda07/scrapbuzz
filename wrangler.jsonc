@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "scrap-buzz",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// the worker calls itself for caching; the name must match the worker's name
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "scrap-buzz"
+		}
+	],
+	// non-secret settings for the contact form; RESEND_API_KEY is set as a secret in the dashboard
+	"vars": {
+		"CONTACT_TO": "info@scrap-buzz.com"
+	},
+	// the site answers on scrap-buzz.com and www.scrap-buzz.com (www redirects to the bare domain, see next.config.mjs)
+	"routes": [
+		{ "pattern": "scrap-buzz.com", "custom_domain": true },
+		{ "pattern": "www.scrap-buzz.com", "custom_domain": true }
+	],
+	"workers_dev": false,
+	"observability": {
+		"enabled": true
+	}
+}

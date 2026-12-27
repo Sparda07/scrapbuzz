@@ -1,7 +1,7 @@
 # Scrap-Buzz: company website project notes
 
 This file is the project's running memory. Every decision and every piece of work gets recorded here.
-Last updated: 2026-12-18
+Last updated: 2026-12-27
 
 ---
 
@@ -243,13 +243,20 @@ Last updated: 2026-12-18
     - A **Gifly** section: the screenshot with tilt, Live, 4 features taken from Gifly's own site (HD downloads from Facebook, Instagram and X; GIF maker; phone, tablet or PC; free, no sign-up, no watermark), Visit Gifly, and "YouTube support is coming soon".
     - A **Pharchem** section: Coming soon, a "Tell me when it launches" email button, and a blueprint that keeps assembling itself, with an "In the works" bar.
     - A light invite band: "Have an idea for a product?" with Talk to us.
-    - **Background animation (added later, owner's request):** the three dark sections (hero, Gifly, Pharchem) share one moving background layer (`.pbg` in `globals.css`):
-      - a faint grid, strongest in the middle;
-      - a soft band of light travelling down the page every 14 s;
-      - three large glows drifting slowly (ember top right, blue on the left, ember at the bottom);
-      - 34 small sparks rising and fading, each on its own clock (mostly glacier, some ember; half of them on phones);
-      - three thin streaks of light that cross the dark now and then.
-      All transform/opacity; measured about 140 fps on desktop and in a phone-sized window. With reduced motion it stands still.
+    - **Background (owner's request, 2026-12-25): light, slow waves.** The hero, Gifly and Pharchem now sit on one **light** background, `.pbg.light`. The `light` class turns the text dark (ink).
+      - **Waves** (`components/WaveBackground.tsx`): a WebGL shader. The idea came from a 21st.dev "Waves" example the owner sent, made simpler.
+        - **Colours (settled on 2026-12-26 after two rounds with the owner):** "the site's own colours, not too dark". From the tokens: glacier at the top, then glacier-200 mixed a little with the brand's steel blue `--tint-1` (up to 22% at the bottom). Now and then a thin, soft **ember** line runs along a wave. The first version was too pale, the second (mixed with mist) too grey and dark.
+        - The edges between the shades drift like water. Glacier light ribbons follow them, each with a soft shadow just under it, so the folds read.
+        - The quieter text (`--color-muted`) is a step darker inside `.pbg.light` (steel with 25% ink), so it stays easy to read.
+        - No pointer effect. The owner asked for something simple, not showy.
+      - **Performance:**
+        - The waves are one screen tall and sticky, so they stay in view while the sections scroll past.
+        - Drawn at half the CSS pixels, about 30 fps, paused off screen.
+        - Reduced motion gets one still frame. Without WebGL, a CSS gradient in the same shades shows instead.
+        - Measured in headless Chrome on the Intel GPU: about 140 fps at desktop size and at phone size.
+      - **What stays dark:** the Pharchem card, the chips and the "In the works" blueprint. They are scoped back to dark tokens.
+      - **Nav:** the nav pill gets a more solid background on this page only (`body:has(.pbg.light)`), so it stays a dark pill over the light top.
+      - **Removed:** the earlier dark backgrounds (scanning light, glows and streaks; then liquid chrome, grid and sparks), and `LiquidChrome.tsx` with them.
   - **Blog:** "Coming soon" in large letters that rise in one by one, then a slow wave runs through them. Under it, "Notes for new businesses on …" with the topic word turning over (websites, CRM systems, company apps, AI chat bots, social marketing). Beside it, three post cards write themselves line by line.
   - **Contact:** a new page with "Tell us about your business" and `components/ContactPlanner.tsx`.
     - The form has 3 numbered parts: 1, what you need (6 tiles with icons); 2, about the business (name and what it does, plus when to start: as soon as possible, in 1 to 3 months, just exploring); 3, how to reach you (name, email, phone or WhatsApp, message).
@@ -259,8 +266,26 @@ Last updated: 2026-12-18
     - The old `StartForm.tsx` was removed.
   - **Backend: `app/api/contact/route.ts`** (POST).
     - It checks the fields, ignores bots (a hidden field), refuses repeat posts from one address within 20 s, and emails the enquiry through **Resend**, with reply-to set to the customer.
-    - **Set in Vercel:** `RESEND_API_KEY` (required), `CONTACT_TO` (default info@scrap-buzz.com) and `CONTACT_FROM` (a sender on a domain verified in Resend, such as `Scrap-Buzz <hello@scrap-buzz.com>`).
+    - **Set in Cloudflare** (Workers & Pages > scrap-buzz > Settings > Variables and Secrets): `RESEND_API_KEY` (required, as a secret), `CONTACT_TO` (default info@scrap-buzz.com) and `CONTACT_FROM` (a sender on a domain verified in Resend, such as `Scrap-Buzz <hello@scrap-buzz.com>`).
     - Without the key the form says it could not send and offers **"Send the same details by email"** (a mailto with everything filled in), so no enquiry is lost.
+- **2026-12-27:** **Hosting moved to Cloudflare** (owner's request: "go live today; Cloudflare is logged in"). Vercel is no longer the plan.
+  - **Why Cloudflare:** the domain `scrap-buzz.com` is already on the owner's Cloudflare account (free plan). Its DNS only had the Zoho mail records (3 MX, SPF, DKIM, Zoho verification), so there was no old website to clash with and mail is untouched.
+  - **How it runs:** as a Cloudflare **Worker** named `scrap-buzz`, built with the OpenNext adapter (`@opennextjs/cloudflare` 1.21.2, with `wrangler` 4.177). Next.js's own docs point to this for Cloudflare.
+  - **Files added:**
+    - `wrangler.jsonc`: the worker's name, `nodejs_compat`, static assets, the custom domains `scrap-buzz.com` and `www.scrap-buzz.com`, `CONTACT_TO` = info@scrap-buzz.com, logs on. `workers_dev` is off.
+    - `open-next.config.ts`: every page is prerendered and nothing revalidates, so pages come from the worker's static assets. No R2 bucket is needed (R2 would ask for a card).
+    - `public/_headers`: files under `/_next/static/` are cached for a year.
+  - **Redirect:** `www.scrap-buzz.com` redirects (308) to `scrap-buzz.com`, in `next.config.mjs`.
+  - **Scripts:**
+    - `npm run preview` builds and runs the Cloudflare version locally.
+    - `npm run deploy` builds and puts it live.
+    - `.open-next` and `.wrangler` are ignored by git.
+  - **Contact route:** now reads the visitor's address from Cloudflare's `cf-connecting-ip` header. Its notes say where to set the key in Cloudflare.
+  - **Checked locally on Cloudflare's own runtime (wrangler dev):**
+    - All 7 pages answer 200, an unknown page 404, and the www redirect 308.
+    - The form API answers 422 for bad input and 503 without the key.
+    - The products waves draw.
+    - The worker is 910 KiB gzipped. The free limit is 3 MiB.
 
 ## 6. Website: current state (landing page v2)
 
@@ -312,7 +337,7 @@ Last updated: 2026-12-18
 - [ ] Whether the 2 in-progress projects can be shown
 - [ ] Confirm the domain (`scrap-buzz.com` is set in `layout.tsx`)
 - [x] Where the form sends: email through Resend (`app/api/contact/route.ts`)
-- [ ] In Vercel: add `RESEND_API_KEY` (and verify scrap-buzz.com in Resend so `CONTACT_FROM` can use it)
+- [ ] In Cloudflare: add `RESEND_API_KEY` as a secret (and verify scrap-buzz.com in Resend so `CONTACT_FROM` can use it)
 - [x] Product names: Gifly (live), Pharchem (coming soon)
 - [ ] Pharchem: a line on what it does, and a screenshot when ready
 - [ ] Gifly's own domain, when it has one

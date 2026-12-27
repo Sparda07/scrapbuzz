@@ -1,5 +1,5 @@
 // Receives the contact form and emails it to Scrap-Buzz through Resend (https://resend.com).
-// Set these in Vercel (Project > Settings > Environment Variables):
+// Set these in Cloudflare (Workers & Pages > scrap-buzz > Settings > Variables and Secrets):
 //   RESEND_API_KEY  the API key from Resend (required to send)
 //   CONTACT_TO      where enquiries go (default: info@scrap-buzz.com)
 //   CONTACT_FROM    the sender, on a domain verified in Resend (default: Resend's test sender)
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Please add an email address we can reply to.";
   if (Object.keys(errors).length) return Response.json({ ok: false, error: "invalid", errors }, { status: 422 });
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const now = Date.now();
   const last = recent.get(ip);
   if (last && now - last < 20_000) return Response.json({ ok: false, error: "too_fast" }, { status: 429 });
