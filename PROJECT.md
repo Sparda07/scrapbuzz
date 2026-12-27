@@ -287,7 +287,7 @@ Last updated: 2026-12-27
     - `/favicon.ico` on Gifly answers 404; this was already so on the old address.
   - **Also noticed:**
     - Vercel still has a project **`scrapbuzz`** connected to `Sparda07/scrapbuzz`, left from the earlier Vercel plan. It builds every push and serves a second copy of this website at `scrapbuzz.vercel.app`.
-    - The real site is on Cloudflare, so that project can be disconnected or deleted (owner to decide).
+    - The real site is on Cloudflare. **The owner chose to keep that Vercel project as it is** (2026-12-27).
 - **2026-12-27:** **Hosting moved to Cloudflare** (owner's request: "go live today; Cloudflare is logged in"). Vercel is no longer the plan.
   - **Why Cloudflare:** the domain `scrap-buzz.com` is already on the owner's Cloudflare account (free plan). Its DNS only had the Zoho mail records (3 MX, SPF, DKIM, Zoho verification), so there was no old website to clash with and mail is untouched.
   - **How it runs:** as a Cloudflare **Worker** named `scrap-buzz`, built with the OpenNext adapter (`@opennextjs/cloudflare` 1.21.2, with `wrangler` 4.177). Next.js's own docs point to this for Cloudflare.
