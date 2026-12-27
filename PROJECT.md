@@ -300,13 +300,13 @@ Last updated: 2026-12-27
       - DNS records added in Cloudflare, all DNS only: `send` CNAME `send.forge.rmta.net`, `rsend` CNAME `rsend-apne1.forge.rmta.net`, `resend._domainkey` TXT (DKIM) and `_dmarc` TXT `v=DMARC1; p=none;` (watch only). Resend's receiving record was left out because it would clash with Zoho; the Zoho records are untouched.
       - `CONTACT_FROM` = `Scrap-Buzz website <website@scrap-buzz.com>` is set in `wrangler.jsonc`, next to `CONTACT_TO`.
       - **The owner adds `RESEND_API_KEY` themselves**, as a Secret in Cloudflare (Workers & Pages > scrap-buzz > Settings > Variables and Secrets). The key file `resendapi.txt` sits in the project folder: it is kept out of git on this PC (`.git/info/exclude`) and was never committed.
+      - **Works (tested 2026-12-27):** the owner added the key. A test enquiry sent through the live form on https://scrap-buzz.com/contact ("Website test, Website setup test (please ignore)", reply-to test@example.com) showed the thank-you message. Resend lists it as **Delivered** to info@scrap-buzz.com.
     - **Always Use HTTPS is on** (owner's yes, 2026-12-27): `http://` answers 301 to `https://`. `http://www` reaches `https://scrap-buzz.com` in 2 hops, with no loops.
   - **Checked on the live site:**
     - All 7 pages answer 200, an unknown page 404, and www.scrap-buzz.com 308 to scrap-buzz.com.
     - The form API answers 422 for bad input and 503 (no key yet).
     - In Chrome, no failed files and the products waves draw.
   - **Still to do:**
-    - The form needs `RESEND_API_KEY`.
 
 ## 6. Website: current state (landing page v2)
 
@@ -358,7 +358,7 @@ Last updated: 2026-12-27
 - [ ] Whether the 2 in-progress projects can be shown
 - [x] Domain: live on https://scrap-buzz.com (Cloudflare Worker `scrap-buzz`, since 2026-12-27)
 - [x] Where the form sends: email through Resend (`app/api/contact/route.ts`)
-- [ ] In Cloudflare: add `RESEND_API_KEY` as a secret (and verify scrap-buzz.com in Resend so `CONTACT_FROM` can use it)
+- [x] In Cloudflare: `RESEND_API_KEY` added as a secret; the form emails info@scrap-buzz.com (tested, delivered) (and verify scrap-buzz.com in Resend so `CONTACT_FROM` can use it)
 - [x] Product names: Gifly (live), Pharchem (coming soon)
 - [ ] Pharchem: a line on what it does, and a screenshot when ready
 - [ ] Gifly's own domain, when it has one
