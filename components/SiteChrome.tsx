@@ -49,7 +49,7 @@ const COLUMNS: { title: string; links: FootLink[] }[] = [
   {
     title: "Products",
     links: [
-      { label: "Gifly", href: "https://g-ifly.vercel.app/", external: true, tag: "Live" },
+      { label: "Gifly", href: "https://gifly.scrap-buzz.com/", external: true, tag: "Live" },
       { label: "Pharchem", tag: "Coming soon" },
       { label: "All products", href: "/products" },
     ],

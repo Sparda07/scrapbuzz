@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Software Scrap-Buzz builds and runs itself: Gifly, a free video downloader and GIF maker, and Pharchem, coming soon.",
 };
 
-const GIFLY = "https://g-ifly.vercel.app/";
+const GIFLY = "https://gifly.scrap-buzz.com/";
 
 // What Gifly does, as its own site says it.
 const GIFLY_FEATURES: [string, string, string][] = [

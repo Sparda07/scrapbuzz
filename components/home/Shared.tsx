@@ -70,7 +70,7 @@ export function ProductsSection({ page = false }: { page?: boolean }) {
                 <span className="product-status">Live</span>
               </div>
               <p>Free video downloader and HD GIF maker for Facebook, Instagram and X.</p>
-              <a className="product-link" href="https://g-ifly.vercel.app/" target="_blank" rel="noopener">
+              <a className="product-link" href="https://gifly.scrap-buzz.com/" target="_blank" rel="noopener">
                 Visit Gifly
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7M8 7h9v9" />
