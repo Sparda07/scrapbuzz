@@ -295,6 +295,11 @@ Last updated: 2026-12-27
       - On GitHub, the "Cloudflare Workers and Pages" app is installed on Sparda07 with access to **only** the `scrapbuzz` repo.
       - Builds and their logs: Cloudflare > Workers & Pages > scrap-buzz > Deployments.
       - `npm run deploy` from the PC still works for a deploy by hand.
+    - **Contact form email (2026-12-27):**
+      - `scrap-buzz.com` was added in Resend (account ismailankur229, region Tokyo, manual DNS setup; Auto configure was not used, so Resend has no access to Cloudflare).
+      - DNS records added in Cloudflare, all DNS only: `send` CNAME `send.forge.rmta.net`, `rsend` CNAME `rsend-apne1.forge.rmta.net`, `resend._domainkey` TXT (DKIM) and `_dmarc` TXT `v=DMARC1; p=none;` (watch only). Resend's receiving record was left out because it would clash with Zoho; the Zoho records are untouched.
+      - `CONTACT_FROM` = `Scrap-Buzz website <website@scrap-buzz.com>` is set in `wrangler.jsonc`, next to `CONTACT_TO`.
+      - **The owner adds `RESEND_API_KEY` themselves**, as a Secret in Cloudflare (Workers & Pages > scrap-buzz > Settings > Variables and Secrets). The key file `resendapi.txt` sits in the project folder: it is kept out of git on this PC (`.git/info/exclude`) and was never committed.
     - **Always Use HTTPS is on** (owner's yes, 2026-12-27): `http://` answers 301 to `https://`. `http://www` reaches `https://scrap-buzz.com` in 2 hops, with no loops.
   - **Checked on the live site:**
     - All 7 pages answer 200, an unknown page 404, and www.scrap-buzz.com 308 to scrap-buzz.com.

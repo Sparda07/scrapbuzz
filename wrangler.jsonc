@@ -17,7 +17,9 @@
 	],
 	// non-secret settings for the contact form; RESEND_API_KEY is set as a secret in the dashboard
 	"vars": {
-		"CONTACT_TO": "info@scrap-buzz.com"
+		"CONTACT_TO": "info@scrap-buzz.com",
+		// scrap-buzz.com is verified in Resend, so the form can send from it
+		"CONTACT_FROM": "Scrap-Buzz website <website@scrap-buzz.com>"
 	},
 	// the site answers on scrap-buzz.com and www.scrap-buzz.com (www redirects to the bare domain, see next.config.mjs)
 	"routes": [
